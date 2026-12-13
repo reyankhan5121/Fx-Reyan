@@ -1,0 +1,6 @@
+{
+  "name": "FX REYAN",
+  "description": "Trade With Precision. Institutional AOI swing trading command centre, multi-market charting terminal, backtesting lab, and analytics platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
