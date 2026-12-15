@@ -60,7 +60,7 @@ function renderInlineFormatting(text: string) {
       return (
         <code
           key={idx}
-          className="px-1 py-0.5 rounded bg-white/[0.08] font-mono text-[11px] text-[#F3E3AD]"
+          className="px-1 py-0.5 rounded bg-white/[0.08] font-mono text-[11px] text-brass-soft"
         >
           {part.slice(1, -1)}
         </code>
@@ -83,7 +83,7 @@ function FormattedAssistantReply({ text }: { text: string }) {
         if (line.startsWith('### ') || line.startsWith('## ')) {
           const cleanHeading = line.replace(/^#{2,4}\s+/, '');
           return (
-            <div key={idx} className="pt-1.5 font-display font-semibold text-[#F3E3AD] text-xs">
+            <div key={idx} className="pt-1.5 font-display font-semibold text-brass-soft text-xs">
               {renderInlineFormatting(cleanHeading)}
             </div>
           );
@@ -92,7 +92,7 @@ function FormattedAssistantReply({ text }: { text: string }) {
           const content = line.slice(2);
           return (
             <div key={idx} className="flex items-start gap-2 pl-1">
-              <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#D4AF37] shrink-0" />
+              <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-brass shrink-0" />
               <span className="flex-1">{renderInlineFormatting(content)}</span>
             </div>
           );
@@ -102,7 +102,7 @@ function FormattedAssistantReply({ text }: { text: string }) {
           if (numMatch) {
             return (
               <div key={idx} className="flex items-start gap-2 pl-1">
-                <span className="font-mono text-[#D4AF37] font-semibold shrink-0">{numMatch[1]}</span>
+                <span className="font-mono text-brass font-semibold shrink-0">{numMatch[1]}</span>
                 <span className="flex-1">{renderInlineFormatting(numMatch[2])}</span>
               </div>
             );
@@ -231,11 +231,11 @@ export function AiAssistantDrawer({
         onClick={onClose}
         aria-hidden="true"
       />
-      <aside className="relative z-10 w-full max-w-md bg-[#080B10] border-l border-white/10 flex flex-col h-full shadow-2xl">
+      <aside className="relative z-10 w-full max-w-md bg-chrome border-l border-white/10 flex flex-col h-full shadow-2xl">
         {/* Header */}
         <div className="px-5 py-4 border-b border-white/[0.08] flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-[#D4AF37]/15 border border-[#D4AF37]/40 flex items-center justify-center text-[#D4AF37]">
+            <div className="w-8 h-8 rounded-lg bg-brass/15 border border-brass/40 flex items-center justify-center text-brass">
               <Bot className="w-4 h-4" />
             </div>
             <div>
@@ -273,7 +273,7 @@ export function AiAssistantDrawer({
         </div>
 
         {/* Live Context Summary Bar */}
-        <div className="px-5 py-2.5 bg-[#0C1018] border-b border-white/[0.06] flex items-center justify-between gap-2 text-[11px] font-mono">
+        <div className="px-5 py-2.5 bg-chrome border-b border-white/[0.06] flex items-center justify-between gap-2 text-[11px] font-mono">
           <span className="text-slate-400">
             Bias:{' '}
             <strong
@@ -282,7 +282,7 @@ export function AiAssistantDrawer({
                   ? 'text-emerald-400'
                   : aoiAnalysis?.bias === 'Bearish'
                     ? 'text-red-400'
-                    : 'text-[#D4AF37]'
+                    : 'text-brass'
               }
             >
               {aoiAnalysis?.bias ?? 'Loading'}
@@ -296,7 +296,7 @@ export function AiAssistantDrawer({
                   setupEvaluation.winChancePercent >= 60
                     ? 'text-emerald-400'
                     : setupEvaluation.winChancePercent >= 45
-                      ? 'text-[#D4AF37]'
+                      ? 'text-brass'
                       : 'text-red-400'
                 }
               >
@@ -310,9 +310,9 @@ export function AiAssistantDrawer({
         <div className="flex-1 overflow-y-auto p-5 space-y-4">
           {messages.length === 0 ? (
             <div className="space-y-4">
-              <div className="p-4 rounded-xl bg-[#0D121B] border border-white/[0.08]">
-                <div className="flex items-center gap-2 text-xs font-semibold text-[#F3E3AD]">
-                  <Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" />
+              <div className="p-4 rounded-xl bg-panel border border-white/[0.08]">
+                <div className="flex items-center gap-2 text-xs font-semibold text-brass-soft">
+                  <Sparkles className="w-3.5 h-3.5 text-brass" />
                   <span>Connected to Your Live AOI Desk</span>
                 </div>
                 <p className="mt-2 text-xs text-slate-400 leading-relaxed">
@@ -330,7 +330,7 @@ export function AiAssistantDrawer({
                     key={q}
                     type="button"
                     onClick={() => sendMessage(q)}
-                    className="w-full text-left px-3.5 py-2.5 rounded-lg bg-[#0D1118] hover:bg-[#131924] border border-white/[0.08] hover:border-[#D4AF37]/40 text-xs text-slate-200 transition-colors cursor-pointer"
+                    className="w-full text-left px-3.5 py-2.5 rounded-lg bg-panel hover:bg-raised border border-white/[0.08] hover:border-brass/40 text-xs text-slate-200 transition-colors cursor-pointer"
                   >
                     {q}
                   </button>
@@ -346,8 +346,8 @@ export function AiAssistantDrawer({
                 <div
                   className={`max-w-[92%] rounded-xl px-3.5 py-2.5 ${
                     m.role === 'user'
-                      ? 'bg-[#D4AF37]/15 border border-[#D4AF37]/35 text-xs text-[#F5ECD0] leading-relaxed'
-                      : 'bg-[#0F141E] border border-white/[0.08]'
+                      ? 'bg-brass/15 border border-brass/35 text-xs text-[#F5ECD0] leading-relaxed'
+                      : 'bg-panel border border-white/[0.08]'
                   }`}
                 >
                   {m.role === 'user' ? m.text : <FormattedAssistantReply text={m.text} />}
@@ -358,8 +358,8 @@ export function AiAssistantDrawer({
 
           {loading && (
             <div className="flex justify-start">
-              <div className="px-3.5 py-2.5 rounded-xl bg-[#0F141E] border border-white/[0.08] text-xs font-mono text-slate-400 flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#D4AF37] animate-pulse" />
+              <div className="px-3.5 py-2.5 rounded-xl bg-panel border border-white/[0.08] text-xs font-mono text-slate-400 flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-brass animate-pulse" />
                 <span>Analyzing {selectedSymbol} AOI structure &amp; setup odds...</span>
               </div>
             </div>
@@ -398,13 +398,13 @@ export function AiAssistantDrawer({
             onChange={(e) => setInput(e.target.value)}
             placeholder={`Ask AI about ${selectedSymbol} setup...`}
             aria-label="Ask AI trading assistant"
-            className="flex-1 px-3 py-2.5 rounded-lg bg-[#0D1118] border border-white/10 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-[#D4AF37]"
+            className="flex-1 px-3 py-2.5 rounded-lg bg-panel border border-white/10 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-brass"
           />
           <button
             type="submit"
             disabled={loading || !input.trim()}
             aria-label="Send message"
-            className="p-2.5 rounded-lg bg-[#D4AF37] hover:bg-[#E1BE4C] text-[#07090D] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
+            className="p-2.5 rounded-lg bg-brass hover:bg-brass-hover text-ink disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
           >
             <Send className="w-4 h-4" />
           </button>

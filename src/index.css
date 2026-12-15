@@ -1,6 +1,20 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+@theme {
+  --color-midnight: #080f1e;
+  --color-terminal: #0a1425;
+  --color-chrome: #0d192b;
+  --color-panel: #111f34;
+  --color-raised: #172841;
+  --color-raised-hover: #203550;
+  --color-ink: #091322;
+  --color-ivory: #edf3fc;
+  --color-brass: #dfb876;
+  --color-brass-hover: #efcd93;
+  --color-brass-soft: #f1dbae;
+}
+
 @layer base {
   :root {
     --font-display: 'Outfit', system-ui, sans-serif;
@@ -10,8 +24,9 @@
 
   html, body {
     font-family: var(--font-sans);
-    background-color: #06080C;
-    color: #E6EBF2;
+    background-color: var(--color-midnight);
+    color: var(--color-ivory);
+    color-scheme: dark;
   }
 
   h1, h2, h3, h4, .font-display {
@@ -24,20 +39,24 @@
   }
 }
 
+.terminal-shell {
+  background-image: radial-gradient(ellipse 85% 460px at 84% 0%, #10213b, transparent);
+}
+
 /* Custom thin dark institutional scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #090C12;
+  background: var(--color-midnight);
 }
 ::-webkit-scrollbar-thumb {
   background: rgba(148, 163, 184, 0.22);
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(212, 175, 55, 0.45);
+  background: rgb(223 184 118 / 45%);
 }
 
 @media print {

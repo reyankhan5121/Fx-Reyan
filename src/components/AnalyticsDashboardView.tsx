@@ -48,7 +48,7 @@ export function AnalyticsDashboardView({ analytics }: AnalyticsDashboardViewProp
         {[
           { label: 'Total Trades', value: `${analytics.totalTrades}`, sub: `${analytics.openTrades} open`, tone: 'text-white' },
           { label: 'Win / Loss / BE', value: `${analytics.winningTrades} / ${analytics.losingTrades} / ${analytics.breakevenTrades}`, sub: `${analytics.winRate.toFixed(1)}% win rate`, tone: 'text-emerald-400' },
-          { label: 'Profit Factor', value: analytics.profitFactor.toFixed(2), sub: `Expectancy ${analytics.expectancyR >= 0 ? '+' : ''}${analytics.expectancyR.toFixed(2)}R`, tone: 'text-[#F3E3AD]' },
+          { label: 'Profit Factor', value: analytics.profitFactor.toFixed(2), sub: `Expectancy ${analytics.expectancyR >= 0 ? '+' : ''}${analytics.expectancyR.toFixed(2)}R`, tone: 'text-brass-soft' },
           { label: 'Net Performance', value: `${analytics.netR >= 0 ? '+' : ''}${analytics.netR.toFixed(2)}R`, sub: `${analytics.netPnl >= 0 ? '+' : ''}$${analytics.netPnl.toLocaleString()}`, tone: analytics.netR >= 0 ? 'text-emerald-400' : 'text-red-400' },
           { label: 'Max Drawdown', value: `-${analytics.maxDrawdownR.toFixed(2)}R`, sub: `-${analytics.maxDrawdownPercent.toFixed(2)}% equity`, tone: 'text-red-400' },
           { label: 'Avg Planned R:R', value: `1 : ${analytics.averagePlannedRR.toFixed(2)}`, sub: 'Planned risk ratio', tone: 'text-white' },
@@ -57,7 +57,7 @@ export function AnalyticsDashboardView({ analytics }: AnalyticsDashboardViewProp
           { label: 'Long Performance', value: `${analytics.longStats.netR >= 0 ? '+' : ''}${analytics.longStats.netR.toFixed(2)}R`, sub: `${analytics.longStats.trades} trades · ${analytics.longStats.winRate}% WR`, tone: analytics.longStats.netR >= 0 ? 'text-emerald-400' : 'text-red-400' },
           { label: 'Short Performance', value: `${analytics.shortStats.netR >= 0 ? '+' : ''}${analytics.shortStats.netR.toFixed(2)}R`, sub: `${analytics.shortStats.trades} trades · ${analytics.shortStats.winRate}% WR`, tone: analytics.shortStats.netR >= 0 ? 'text-emerald-400' : 'text-red-400' },
         ].map((card) => (
-          <div key={card.label} className="p-4 rounded-xl bg-[#0D1118] border border-white/[0.08]">
+          <div key={card.label} className="p-4 rounded-xl bg-panel border border-white/[0.08]">
             <div className="text-[11px] text-slate-400">{card.label}</div>
             <div className={`mt-1 font-mono text-lg font-bold tabular-nums ${card.tone}`}>
               {card.value}
@@ -69,7 +69,7 @@ export function AnalyticsDashboardView({ analytics }: AnalyticsDashboardViewProp
 
       {/* Interactive Equity Curve + Win/Loss R Distribution */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
-        <section className="xl:col-span-8 p-5 rounded-xl bg-[#0D1118] border border-white/[0.08]">
+        <section className="xl:col-span-8 p-5 rounded-xl bg-panel border border-white/[0.08]">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div>
               <h2 className="font-display text-base font-semibold text-white">Interactive Equity Curve</h2>
@@ -83,12 +83,12 @@ export function AnalyticsDashboardView({ analytics }: AnalyticsDashboardViewProp
                   : 'Calculated strictly from closed trades in your Trade Journal.'}
               </p>
             </div>
-            <div className="inline-flex rounded-lg bg-[#070A0F] p-1 border border-white/[0.08]">
+            <div className="inline-flex rounded-lg bg-terminal p-1 border border-white/[0.08]">
               <button
                 type="button"
                 onClick={() => setCurveMode('R')}
                 className={`px-3 py-1 rounded text-xs font-mono cursor-pointer ${
-                  curveMode === 'R' ? 'bg-[#D4AF37] text-[#07090D] font-semibold' : 'text-slate-400'
+                  curveMode === 'R' ? 'bg-brass text-ink font-semibold' : 'text-slate-400'
                 }`}
               >
                 Net R
@@ -97,7 +97,7 @@ export function AnalyticsDashboardView({ analytics }: AnalyticsDashboardViewProp
                 type="button"
                 onClick={() => setCurveMode('USD')}
                 className={`px-3 py-1 rounded text-xs font-mono cursor-pointer ${
-                  curveMode === 'USD' ? 'bg-[#D4AF37] text-[#07090D] font-semibold' : 'text-slate-400'
+                  curveMode === 'USD' ? 'bg-brass text-ink font-semibold' : 'text-slate-400'
                 }`}
               >
                 USD ($)
@@ -154,7 +154,7 @@ export function AnalyticsDashboardView({ analytics }: AnalyticsDashboardViewProp
         </section>
 
         {/* R-Multiple Distribution */}
-        <section className="xl:col-span-4 p-5 rounded-xl bg-[#0D1118] border border-white/[0.08]">
+        <section className="xl:col-span-4 p-5 rounded-xl bg-panel border border-white/[0.08]">
           <h2 className="font-display text-base font-semibold text-white">Win / Loss Distribution</h2>
           <p className="text-xs text-slate-400 mt-0.5 mb-4">Closed trade count by realized R-multiple</p>
           <div className="space-y-3">
@@ -182,7 +182,7 @@ export function AnalyticsDashboardView({ analytics }: AnalyticsDashboardViewProp
 
       {/* Monthly Performance + Calendar Heatmap */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <section className="p-5 rounded-xl bg-[#0D1118] border border-white/[0.08]">
+        <section className="p-5 rounded-xl bg-panel border border-white/[0.08]">
           <h2 className="font-display text-base font-semibold text-white mb-4">Monthly Performance</h2>
           {analytics.monthlyPerformance.length === 0 ? (
             <div className="py-10 text-center text-xs text-slate-500">No monthly data yet.</div>
@@ -219,7 +219,7 @@ export function AnalyticsDashboardView({ analytics }: AnalyticsDashboardViewProp
           )}
         </section>
 
-        <section className="p-5 rounded-xl bg-[#0D1118] border border-white/[0.08]">
+        <section className="p-5 rounded-xl bg-panel border border-white/[0.08]">
           <h2 className="font-display text-base font-semibold text-white mb-4">
             Daily Execution Calendar Heatmap
           </h2>
@@ -265,7 +265,7 @@ export function AnalyticsDashboardView({ analytics }: AnalyticsDashboardViewProp
         ].map((panel) => (
           <section
             key={panel.title}
-            className="rounded-xl bg-[#0D1118] border border-white/[0.08] overflow-hidden"
+            className="rounded-xl bg-panel border border-white/[0.08] overflow-hidden"
           >
             <div className="px-5 py-4 border-b border-white/[0.08]">
               <h2 className="font-display text-base font-semibold text-white">{panel.title}</h2>
@@ -276,7 +276,7 @@ export function AnalyticsDashboardView({ analytics }: AnalyticsDashboardViewProp
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
-                    <tr className="border-b border-white/[0.06] bg-[#080B10] font-mono text-slate-400">
+                    <tr className="border-b border-white/[0.06] bg-chrome font-mono text-slate-400">
                       <th className="py-2.5 px-4">Name</th>
                       <th className="py-2.5 px-3 text-right">Trades</th>
                       <th className="py-2.5 px-3 text-right">Win %</th>
@@ -290,7 +290,7 @@ export function AnalyticsDashboardView({ analytics }: AnalyticsDashboardViewProp
                         <td className="py-2.5 px-4 font-semibold text-white">{r.key}</td>
                         <td className="py-2.5 px-3 text-right text-slate-300">{r.trades}</td>
                         <td className="py-2.5 px-3 text-right text-slate-300">{r.winRate}%</td>
-                        <td className="py-2.5 px-3 text-right text-[#F3E3AD]">{r.profitFactor}</td>
+                        <td className="py-2.5 px-3 text-right text-brass-soft">{r.profitFactor}</td>
                         <td
                           className={`py-2.5 px-4 text-right font-semibold ${
                             r.netR >= 0 ? 'text-emerald-400' : 'text-red-400'

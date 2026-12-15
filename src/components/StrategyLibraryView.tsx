@@ -43,7 +43,7 @@ export function StrategyLibraryView({
   return (
     <div className="space-y-6">
       {/* Header & Core vs Experimental Isolation Switch */}
-      <div className="p-5 rounded-xl bg-[#0D1118] border border-white/[0.08] flex flex-wrap items-center justify-between gap-4">
+      <div className="p-5 rounded-xl bg-panel border border-white/[0.08] flex flex-wrap items-center justify-between gap-4">
         <div>
           <h2 className="font-display text-lg font-bold text-white">
             Institutional Strategy Playbook
@@ -53,12 +53,12 @@ export function StrategyLibraryView({
           </p>
         </div>
 
-        <div className="inline-flex rounded-lg bg-[#070A0F] p-1 border border-white/[0.08]">
+        <div className="inline-flex rounded-lg bg-terminal p-1 border border-white/[0.08]">
           <button
             type="button"
             onClick={() => setTab('core')}
             className={`px-4 py-1.5 rounded text-xs font-semibold cursor-pointer ${
-              tab === 'core' ? 'bg-[#D4AF37] text-[#07090D]' : 'text-slate-400 hover:text-white'
+              tab === 'core' ? 'bg-brass text-ink' : 'text-slate-400 hover:text-white'
             }`}
           >
             AOI Swing v1.4 (Primary)
@@ -67,7 +67,7 @@ export function StrategyLibraryView({
             type="button"
             onClick={() => setTab('experimental')}
             className={`px-4 py-1.5 rounded text-xs font-semibold cursor-pointer ${
-              tab === 'experimental' ? 'bg-[#D4AF37] text-[#07090D]' : 'text-slate-400 hover:text-white'
+              tab === 'experimental' ? 'bg-brass text-ink' : 'text-slate-400 hover:text-white'
             }`}
           >
             Experimental Sandbox ({experimentalStrategies.length})
@@ -79,7 +79,7 @@ export function StrategyLibraryView({
         <div className="space-y-6">
           {/* Timeframe Hierarchy & Immutable Entry Checklist */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <section className="lg:col-span-7 p-5 rounded-xl bg-[#0D1118] border border-white/[0.08] space-y-4">
+            <section className="lg:col-span-7 p-5 rounded-xl bg-panel border border-white/[0.08] space-y-4">
               <h3 className="font-display text-base font-semibold text-white">
                 01. Multi-Timeframe Entry Checklist (All 7 Mandatory)
               </h3>
@@ -93,8 +93,8 @@ export function StrategyLibraryView({
                   { tf: '4H', rule: 'Reversal Candle Confirmation', desc: 'Confirmed bullish/bearish pin bar or engulfing candle closing in trend direction.' },
                   { tf: '30M', rule: 'Lower-Timeframe Break of Structure (BOS)', desc: '30M candle body closes beyond the opposing micro-swing structure. Never front-run!' },
                 ].map((item, idx) => (
-                  <li key={item.rule} className="p-3 rounded-lg bg-[#080B10] border border-white/[0.06] flex gap-3">
-                    <span className="font-mono text-[#D4AF37] font-bold shrink-0">0{idx + 1}</span>
+                  <li key={item.rule} className="p-3 rounded-lg bg-chrome border border-white/[0.06] flex gap-3">
+                    <span className="font-mono text-brass font-bold shrink-0">0{idx + 1}</span>
                     <div>
                       <div className="font-semibold text-white">
                         {item.tf} · {item.rule}
@@ -108,7 +108,7 @@ export function StrategyLibraryView({
 
             {/* Exit & Risk Management + Immutable Rules */}
             <section className="lg:col-span-5 space-y-6">
-              <div className="p-5 rounded-xl bg-[#0D1118] border border-white/[0.08] space-y-3">
+              <div className="p-5 rounded-xl bg-panel border border-white/[0.08] space-y-3">
                 <h3 className="font-display text-base font-semibold text-white">
                   02. Exit & Risk Management Protocol
                 </h3>
@@ -120,7 +120,7 @@ export function StrategyLibraryView({
                 </ul>
               </div>
 
-              <div className="p-5 rounded-xl bg-[#0D1118] border border-red-500/25 space-y-3">
+              <div className="p-5 rounded-xl bg-panel border border-red-500/25 space-y-3">
                 <div className="flex items-center gap-2 text-red-400">
                   <Lock className="w-4 h-4" />
                   <h3 className="font-display text-sm font-semibold">
@@ -139,12 +139,12 @@ export function StrategyLibraryView({
 
           {/* Valid vs Invalid Setup Visual Schematics */}
           <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="p-5 rounded-xl bg-[#0D1118] border border-emerald-500/25 space-y-3">
+            <div className="p-5 rounded-xl bg-panel border border-emerald-500/25 space-y-3">
               <div className="flex items-center gap-2 text-emerald-400">
                 <CheckCircle2 className="w-4 h-4" />
                 <h3 className="font-display text-sm font-semibold">Valid A+ Bullish AOI Setup</h3>
               </div>
-              <svg viewBox="0 0 360 150" className="w-full h-36 bg-[#070A0F] rounded-lg border border-white/[0.06]">
+              <svg viewBox="0 0 360 150" className="w-full h-36 bg-terminal rounded-lg border border-white/[0.06]">
                 <rect x="20" y="95" width="320" height="32" fill="rgba(16,185,129,0.12)" stroke="rgba(16,185,129,0.45)" strokeDasharray="4 4" />
                 <text x="28" y="114" fill="#10B981" fontSize="10" fontFamily="monospace">1D BULLISH AOI</text>
                 <polyline points="20,40 85,75 110,60 145,122 175,98 205,105 245,62 275,78 335,25" fill="none" stroke="#10B981" strokeWidth="2.5" />
@@ -158,12 +158,12 @@ export function StrategyLibraryView({
               </p>
             </div>
 
-            <div className="p-5 rounded-xl bg-[#0D1118] border border-red-500/25 space-y-3">
+            <div className="p-5 rounded-xl bg-panel border border-red-500/25 space-y-3">
               <div className="flex items-center gap-2 text-red-400">
                 <XCircle className="w-4 h-4" />
                 <h3 className="font-display text-sm font-semibold">Invalid Setup (Missing 30M BOS / Mid-Range)</h3>
               </div>
-              <svg viewBox="0 0 360 150" className="w-full h-36 bg-[#070A0F] rounded-lg border border-white/[0.06]">
+              <svg viewBox="0 0 360 150" className="w-full h-36 bg-terminal rounded-lg border border-white/[0.06]">
                 <rect x="20" y="105" width="320" height="28" fill="rgba(16,185,129,0.08)" stroke="rgba(255,255,255,0.2)" strokeDasharray="4 4" />
                 <text x="28" y="123" fill="#94A3B8" fontSize="10" fontFamily="monospace">1D AOI UNTOUCHED</text>
                 <polyline points="20,30 90,72 135,55 180,82 225,68 280,126" fill="none" stroke="#EF4444" strokeWidth="2.5" />
@@ -177,7 +177,7 @@ export function StrategyLibraryView({
           </section>
 
           {/* Strategy Version History */}
-          <section className="p-5 rounded-xl bg-[#0D1118] border border-white/[0.08]">
+          <section className="p-5 rounded-xl bg-panel border border-white/[0.08]">
             <h3 className="font-display text-base font-semibold text-white mb-3">
               Strategy Version History
             </h3>
@@ -185,7 +185,7 @@ export function StrategyLibraryView({
               {AOI_STRATEGY_VERSIONS.map((v) => (
                 <div key={v.version} className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div>
-                    <div className="font-mono font-semibold text-[#F3E3AD]">
+                    <div className="font-mono font-semibold text-brass-soft">
                       {v.version} <span className="text-slate-500 font-normal">· {v.date}</span>
                     </div>
                     <div className="text-white mt-0.5">{v.summary}</div>
@@ -198,9 +198,9 @@ export function StrategyLibraryView({
         </div>
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <section className="lg:col-span-5 p-5 rounded-xl bg-[#0D1118] border border-white/[0.08]">
+          <section className="lg:col-span-5 p-5 rounded-xl bg-panel border border-white/[0.08]">
             <div className="flex items-center gap-2 mb-4">
-              <FlaskConical className="w-4 h-4 text-[#D4AF37]" />
+              <FlaskConical className="w-4 h-4 text-brass" />
               <h3 className="font-display text-base font-semibold text-white">
                 Add Experimental Hypothesis
               </h3>
@@ -214,7 +214,7 @@ export function StrategyLibraryView({
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-[#070A0F] border border-white/10 text-white"
+                  className="w-full px-3 py-2 rounded-lg bg-terminal border border-white/10 text-white"
                 />
               </div>
               <div>
@@ -225,7 +225,7 @@ export function StrategyLibraryView({
                   required
                   value={hypothesis}
                   onChange={(e) => setHypothesis(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-[#070A0F] border border-white/10 text-white"
+                  className="w-full px-3 py-2 rounded-lg bg-terminal border border-white/10 text-white"
                 />
               </div>
               <div>
@@ -235,7 +235,7 @@ export function StrategyLibraryView({
                   type="text"
                   value={entryRules}
                   onChange={(e) => setEntryRules(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-[#070A0F] border border-white/10 text-white"
+                  className="w-full px-3 py-2 rounded-lg bg-terminal border border-white/10 text-white"
                 />
               </div>
               <div>
@@ -245,12 +245,12 @@ export function StrategyLibraryView({
                   type="text"
                   value={exitRules}
                   onChange={(e) => setExitRules(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-[#070A0F] border border-white/10 text-white"
+                  className="w-full px-3 py-2 rounded-lg bg-terminal border border-white/10 text-white"
                 />
               </div>
               <button
                 type="submit"
-                className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 rounded-lg bg-[#D4AF37] text-[#07090D] font-semibold cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 rounded-lg bg-brass text-ink font-semibold cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Save to Sandbox</span>
@@ -260,11 +260,11 @@ export function StrategyLibraryView({
 
           <section className="lg:col-span-7 space-y-3">
             {experimentalStrategies.map((s) => (
-              <div key={s.id} className="p-5 rounded-xl bg-[#0D1118] border border-white/[0.08] space-y-2">
+              <div key={s.id} className="p-5 rounded-xl bg-panel border border-white/[0.08] space-y-2">
                 <div className="flex items-center justify-between">
                   <div>
                     <h4 className="font-display text-sm font-semibold text-white">{s.name}</h4>
-                    <span className="text-[11px] font-mono text-[#D4AF37]">
+                    <span className="text-[11px] font-mono text-brass">
                       Status: {s.status} · Sample: {s.sampleSize} trades
                     </span>
                   </div>

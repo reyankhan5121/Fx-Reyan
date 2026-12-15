@@ -28,7 +28,7 @@ export function TopBar({
   const openSessions = sessions.filter((s) => s.open).map((s) => s.name);
 
   return (
-    <header className="h-16 shrink-0 px-3 sm:px-4 lg:px-6 bg-[#080B10]/90 backdrop-blur-md border-b border-white/[0.08] flex items-center justify-between gap-2 sm:gap-4 no-print">
+    <header className="h-16 shrink-0 px-3 sm:px-4 lg:px-6 bg-chrome/90 backdrop-blur-md border-b border-white/[0.08] flex items-center justify-between gap-2 sm:gap-4 no-print">
       {/* Zone 1: Mobile trigger + Breadcrumb */}
       <div className="flex items-center gap-2 sm:gap-3 min-w-0">
         <button
@@ -57,7 +57,7 @@ export function TopBar({
         type="button"
         onClick={onOpenQuickSearch}
         aria-label={`Switch market (${selectedSymbol})`}
-        className="flex items-center gap-1.5 sm:gap-2 px-2 sm:px-3 py-1.5 rounded-lg bg-[#11161F] border border-white/[0.08] hover:border-[#D4AF37]/40 text-xs text-slate-300 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+        className="flex items-center gap-1.5 sm:gap-2 px-2 sm:px-3 py-1.5 rounded-lg bg-raised border border-white/[0.08] hover:border-brass/40 text-xs text-slate-300 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
       >
         <Search className="w-3.5 h-3.5 text-slate-400" />
         <span className="font-mono font-semibold text-white">{selectedSymbol}</span>
@@ -70,9 +70,9 @@ export function TopBar({
           type="button"
           onClick={onOpenAiAssistant}
           aria-label="Open personal AI assistant"
-          className="inline-flex items-center gap-1.5 px-2 sm:px-3 py-2 rounded-lg bg-[#121824] hover:bg-[#192132] border border-[#D4AF37]/35 text-[#F3E3AD] text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-2 sm:px-3 py-2 rounded-lg bg-raised hover:bg-raised-hover border border-brass/35 text-brass-soft text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
         >
-          <Bot className="w-3.5 h-3.5 text-[#D4AF37]" />
+          <Bot className="w-3.5 h-3.5 text-brass" />
           <span className="hidden sm:inline">AI Assistant</span>
         </button>
         <button
@@ -89,7 +89,7 @@ export function TopBar({
         <button
           type="button"
           onClick={onOpenLogTrade}
-          className="inline-flex items-center gap-1.5 px-2.5 sm:px-4 py-2 rounded-lg bg-[#D4AF37] hover:bg-[#E1BE4C] text-[#07090D] text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-2.5 sm:px-4 py-2 rounded-lg bg-brass hover:bg-brass-hover text-ink text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
         >
           <Plus className="w-3.5 h-3.5" />
           <span className="hidden sm:inline">Log Trade</span>

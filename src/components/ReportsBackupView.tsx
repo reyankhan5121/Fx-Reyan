@@ -90,21 +90,21 @@ export function ReportsBackupView({
   return (
     <div className="space-y-6">
       {/* Report Period Selector & Export Buttons */}
-      <section className="p-5 rounded-xl bg-[#0D1118] border border-white/[0.08] flex flex-wrap items-center justify-between gap-4 no-print">
+      <section className="p-5 rounded-xl bg-panel border border-white/[0.08] flex flex-wrap items-center justify-between gap-4 no-print">
         <div className="flex items-center gap-2">
-          <FileSpreadsheet className="w-4 h-4 text-[#D4AF37]" />
+          <FileSpreadsheet className="w-4 h-4 text-brass" />
           <h2 className="font-display text-lg font-bold text-white">Automated Performance Reviews</h2>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <div className="inline-flex rounded-lg bg-[#070A0F] p-1 border border-white/[0.08]">
+          <div className="inline-flex rounded-lg bg-terminal p-1 border border-white/[0.08]">
             {(['daily', 'weekly', 'monthly'] as const).map((p) => (
               <button
                 key={p}
                 type="button"
                 onClick={() => setPeriod(p)}
                 className={`px-3.5 py-1.5 rounded text-xs font-semibold capitalize cursor-pointer ${
-                  period === p ? 'bg-[#D4AF37] text-[#07090D]' : 'text-slate-400 hover:text-white'
+                  period === p ? 'bg-brass text-ink' : 'text-slate-400 hover:text-white'
                 }`}
               >
                 {p}
@@ -124,7 +124,7 @@ export function ReportsBackupView({
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#D4AF37] text-[#07090D] text-xs font-semibold cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-brass text-ink text-xs font-semibold cursor-pointer"
           >
             <Printer className="w-3.5 h-3.5" />
             <span>Print / Save PDF</span>
@@ -133,7 +133,7 @@ export function ReportsBackupView({
       </section>
 
       {/* Automated Report Content */}
-      <section className="p-6 rounded-xl bg-[#0D1118] border border-white/[0.08] space-y-6">
+      <section className="p-6 rounded-xl bg-panel border border-white/[0.08] space-y-6">
         <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-white/[0.08] pb-4">
           <div>
             <h3 className="font-display text-xl font-bold text-white">
@@ -149,15 +149,15 @@ export function ReportsBackupView({
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 text-xs font-mono">
-          <div className="p-3.5 rounded-lg bg-[#080B10]">
+          <div className="p-3.5 rounded-lg bg-chrome">
             <div className="text-slate-400">Trades Recorded</div>
             <div className="text-xl font-bold text-white mt-1">{report.tradesRecorded}</div>
           </div>
-          <div className="p-3.5 rounded-lg bg-[#080B10]">
+          <div className="p-3.5 rounded-lg bg-chrome">
             <div className="text-slate-400">Win Rate</div>
             <div className="text-xl font-bold text-emerald-400 mt-1">{report.winRate}%</div>
           </div>
-          <div className="p-3.5 rounded-lg bg-[#080B10]">
+          <div className="p-3.5 rounded-lg bg-chrome">
             <div className="text-slate-400">Net R</div>
             <div
               className={`text-xl font-bold mt-1 ${
@@ -168,22 +168,22 @@ export function ReportsBackupView({
               {report.netR}R
             </div>
           </div>
-          <div className="p-3.5 rounded-lg bg-[#080B10]">
+          <div className="p-3.5 rounded-lg bg-chrome">
             <div className="text-slate-400">Max Drawdown</div>
             <div className="text-xl font-bold text-red-400 mt-1">-{report.maxDrawdownR}R</div>
           </div>
-          <div className="p-3.5 rounded-lg bg-[#080B10]">
+          <div className="p-3.5 rounded-lg bg-chrome">
             <div className="text-slate-400">Rule Violations</div>
             <div className="text-xl font-bold text-white mt-1">{report.ruleViolations}</div>
           </div>
-          <div className="p-3.5 rounded-lg bg-[#080B10]">
+          <div className="p-3.5 rounded-lg bg-chrome">
             <div className="text-slate-400">Adherence Avg</div>
-            <div className="text-xl font-bold text-[#F3E3AD] mt-1">{report.averageAdherence}/10</div>
+            <div className="text-xl font-bold text-brass-soft mt-1">{report.averageAdherence}/10</div>
           </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-          <div className="p-4 rounded-lg bg-[#080B10] border border-white/[0.06]">
+          <div className="p-4 rounded-lg bg-chrome border border-white/[0.06]">
             <div className="text-slate-400 mb-1">Best & Worst Executions</div>
             <div className="space-y-1 font-mono">
               <div className="text-emerald-400">
@@ -201,7 +201,7 @@ export function ReportsBackupView({
             </div>
           </div>
 
-          <div className="p-4 rounded-lg bg-[#080B10] border border-white/[0.06]">
+          <div className="p-4 rounded-lg bg-chrome border border-white/[0.06]">
             <div className="text-slate-400 mb-1">Improvement Areas</div>
             <ul className="space-y-1 text-slate-300">
               {report.improvementNotes.map((n) => (
@@ -213,7 +213,7 @@ export function ReportsBackupView({
       </section>
 
       {/* Database Backup, Export / Import & Data Management */}
-      <section className="p-6 rounded-xl bg-[#0D1118] border border-white/[0.08] space-y-4 no-print">
+      <section className="p-6 rounded-xl bg-panel border border-white/[0.08] space-y-4 no-print">
         <div>
           <h3 className="font-display text-base font-semibold text-white">
             Database Backups & Data Management
@@ -259,7 +259,7 @@ export function ReportsBackupView({
         </div>
 
         {importStatus && (
-          <div className="text-xs font-mono text-[#F3E3AD]">{importStatus}</div>
+          <div className="text-xs font-mono text-brass-soft">{importStatus}</div>
         )}
       </section>
     </div>
