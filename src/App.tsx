@@ -79,8 +79,10 @@ export default function App() {
   const [journalModalTrigger, setJournalModalTrigger] = useState(false);
 
   const [quotes, setQuotes] = useState<Record<string, MarketQuote>>({});
-  const [ohlcv, setOhlcv] = useState<MarketOhlcvResponse | null>(null);
-  const [candlesLoading, setCandlesLoading] = useState(false);
+  const [candleFeed, setCandleFeed] = useState<MarketOhlcvResponse | null>(null);
+  const ohlcv = candleFeed?.symbol === state.selectedSymbol &&
+    candleFeed.timeframe === state.chartSettings.timeframe ? candleFeed : null;
+  const candlesLoading = ohlcv === null;
 
   const [aoiAnalysis, setAoiAnalysis] = useState<AoiAnalysisResult | null>(null);
   const [aoiLoading, setAoiLoading] = useState(false);
@@ -264,6 +266,7 @@ export default function App() {
 
   // Fetch all 42 instruments on mount/refresh + fast real-time quote stream for active/crypto tickers
   useEffect(() => {
+    if (showSplash) return;
     let cancelled = false;
     const allSymbolsParam = INSTRUMENTS.map((i) => i.symbol).join(',');
     const prioritySymbolsParam = Array.from(
@@ -314,27 +317,34 @@ export default function App() {
       clearInterval(fastTimer);
       clearInterval(fullTimer);
     };
-  }, [state.selectedSymbol, state.watchlist, isActiveLiveProvider]);
+  }, [showSplash, state.selectedSymbol, state.watchlist, isActiveLiveProvider]);
 
   // Fetch active symbol OHLCV candles when symbol/timeframe changes, plus silent background live candle updates
   useEffect(() => {
-    let cancelled = false;
+    if (showSplash) return;
+    const controller = new AbortController();
+    const { selectedSymbol: symbol, chartSettings: { timeframe } } = state;
+    const interval = isActiveLiveProvider ? 12_000 : 45_000;
+    let timer: ReturnType<typeof setTimeout>;
 
-    const loadOhlcv = async (showSpinner: boolean) => {
-      if (showSpinner) setCandlesLoading(true);
+    const loadOhlcv = async () => {
       try {
-        const r = await fetch(
-          `/api/market/ohlcv?symbol=${encodeURIComponent(
-            state.selectedSymbol,
-          )}&timeframe=${encodeURIComponent(state.chartSettings.timeframe)}`,
+        const params = new URLSearchParams({ symbol, timeframe });
+        const response = await fetch(
+          `/api/market/ohlcv?${params}`,
+          { signal: AbortSignal.any([controller.signal, AbortSignal.timeout(15_000)]) },
         );
-        const data = (await r.json()) as MarketOhlcvResponse;
-        if (!cancelled) setOhlcv(data);
+        if (!response.ok) throw new Error('Market data request failed');
+        const data = (await response.json()) as MarketOhlcvResponse;
+        if (data.symbol !== symbol || data.timeframe !== timeframe || !Array.isArray(data.candles)) {
+          throw new Error('Unexpected chart response');
+        }
+        if (!controller.signal.aborted) setCandleFeed(data);
       } catch {
-        if (!cancelled && showSpinner) {
-          setOhlcv({
-            symbol: state.selectedSymbol,
-            timeframe: state.chartSettings.timeframe,
+        if (!controller.signal.aborted) {
+          setCandleFeed({
+            symbol,
+            timeframe,
             candles: [],
             status: 'unavailable',
             provider: 'Network',
@@ -343,24 +353,21 @@ export default function App() {
           });
         }
       } finally {
-        if (!cancelled && showSpinner) setCandlesLoading(false);
+        if (!controller.signal.aborted) timer = setTimeout(loadOhlcv, interval);
       }
     };
 
-    loadOhlcv(true);
-    const candleTimer = setInterval(
-      () => loadOhlcv(false),
-      isActiveLiveProvider ? 12_000 : 45_000,
-    );
+    loadOhlcv();
 
     return () => {
-      cancelled = true;
-      clearInterval(candleTimer);
+      controller.abort();
+      clearTimeout(timer);
     };
-  }, [state.selectedSymbol, state.chartSettings.timeframe, isActiveLiveProvider]);
+  }, [showSplash, state.selectedSymbol, state.chartSettings.timeframe, isActiveLiveProvider]);
 
   // Fetch active symbol AOI Multi-Timeframe Analysis
   useEffect(() => {
+    if (showSplash) return;
     let cancelled = false;
     setAoiLoading(true);
     fetch(`/api/market/aoi-analysis?symbol=${encodeURIComponent(state.selectedSymbol)}`)
@@ -383,7 +390,7 @@ export default function App() {
     return () => {
       cancelled = true;
     };
-  }, [state.selectedSymbol]);
+  }, [showSplash, state.selectedSymbol]);
 
   const handleRunScan = useCallback(
     async (symbols: string[]) => {
@@ -414,6 +421,7 @@ export default function App() {
 
   // Trigger initial background AOI scan once on mount across core multi-asset markets
   useEffect(() => {
+    if (showSplash) return;
     handleRunScan([
       'EURUSD',
       'GBPUSD',
@@ -434,7 +442,7 @@ export default function App() {
       'US30',
       'USOIL',
     ]);
-  }, []);
+  }, [showSplash]);
 
   const unreadAlertsCount = useMemo(
     () => state.alertEvents.filter((e) => !e.read).length,
@@ -478,7 +486,7 @@ export default function App() {
     active: T,
     onChange: (id: T) => void,
   ) => (
-    <div className="mb-5 flex items-center gap-1 p-1 rounded-lg bg-[#0B0F17] border border-white/[0.08] w-fit">
+    <div className="mb-5 flex items-center gap-1 p-1 rounded-lg bg-chrome border border-white/[0.08] w-fit">
       {tabs.map((t) => (
         <button
           key={t.id}
@@ -486,7 +494,7 @@ export default function App() {
           onClick={() => onChange(t.id)}
           className={`px-3.5 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
             active === t.id
-              ? 'bg-[#D4AF37] text-[#07090D] font-semibold'
+              ? 'bg-brass text-ink font-semibold'
               : 'text-slate-400 hover:text-white'
           }`}
         >
@@ -496,10 +504,23 @@ export default function App() {
     </div>
   );
 
-  return (
-    <div className="min-h-screen bg-[#06080C] text-[#E6EBF2] flex">
-      {showSplash && <IntroSplash onEnter={() => setShowSplash(false)} />}
+  if (showSplash) {
+    return (
+      <IntroSplash
+        onEnter={() => setShowSplash(false)}
+        onOpenChart={() => {
+          setSelectedSymbol('BTCUSD');
+          updateChartSettings({ timeframe: '30M' });
+          setActiveSection('markets');
+          setMarketsTab('terminal');
+          setShowSplash(false);
+        }}
+      />
+    );
+  }
 
+  return (
+    <div className="terminal-shell min-h-screen bg-midnight text-ivory flex">
       <Sidebar
         activeSection={activeSection}
         onSelect={(sec) => setActiveSection(sec)}

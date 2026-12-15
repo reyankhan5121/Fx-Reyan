@@ -74,7 +74,7 @@ export function BrandLogo({ compact = false, size = 'md' }: BrandLogoProps) {
       {!compact && (
         <div className="min-w-0">
           <div className="font-display text-base font-bold tracking-[0.16em] text-white whitespace-nowrap leading-none">
-            FX <span className="text-[#D4AF37]">REYAN</span>
+            FX <span className="text-brass">REYAN</span>
           </div>
           <div className="text-[10px] font-mono text-slate-400 tracking-[0.14em] uppercase whitespace-nowrap mt-1.5 leading-none">
             Trade With Precision

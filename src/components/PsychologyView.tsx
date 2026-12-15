@@ -108,28 +108,28 @@ export function PsychologyView({ logs, onAddLog, onDeleteLog }: PsychologyViewPr
     <div className="space-y-6">
       {/* Discipline Overview Metrics */}
       <section className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-4 rounded-xl bg-[#0D1118] border border-white/[0.08]">
+        <div className="p-4 rounded-xl bg-panel border border-white/[0.08]">
           <div className="text-xs text-slate-400">Strategy Adherence</div>
           <div className="mt-1 font-mono text-2xl font-bold text-emerald-400 tabular-nums">
             {stats.avgAdherence} / 10
           </div>
           <div className="text-[11px] text-slate-500 mt-1">{logs.length} sessions logged</div>
         </div>
-        <div className="p-4 rounded-xl bg-[#0D1118] border border-white/[0.08]">
+        <div className="p-4 rounded-xl bg-panel border border-white/[0.08]">
           <div className="text-xs text-slate-400">Patience Index</div>
-          <div className="mt-1 font-mono text-2xl font-bold text-[#F3E3AD] tabular-nums">
+          <div className="mt-1 font-mono text-2xl font-bold text-brass-soft tabular-nums">
             {stats.avgPatience} / 10
           </div>
           <div className="text-[11px] text-slate-500 mt-1">Waiting for AOI & 30M BOS</div>
         </div>
-        <div className="p-4 rounded-xl bg-[#0D1118] border border-white/[0.08]">
+        <div className="p-4 rounded-xl bg-panel border border-white/[0.08]">
           <div className="text-xs text-slate-400">Zero-Violation Sessions</div>
           <div className="mt-1 font-mono text-2xl font-bold text-white tabular-nums">
             {stats.cleanDays} / {logs.length}
           </div>
           <div className="text-[11px] text-slate-500 mt-1">Flawless execution days</div>
         </div>
-        <div className="p-4 rounded-xl bg-[#0D1118] border border-white/[0.08]">
+        <div className="p-4 rounded-xl bg-panel border border-white/[0.08]">
           <div className="text-xs text-slate-400">Primary Leak</div>
           <div className="mt-1 font-mono text-base font-bold text-red-400">
             {(() => {
@@ -143,9 +143,9 @@ export function PsychologyView({ logs, onAddLog, onDeleteLog }: PsychologyViewPr
 
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
         {/* Checklists & Logger Form */}
-        <section className="xl:col-span-6 p-5 rounded-xl bg-[#0D1118] border border-white/[0.08]">
+        <section className="xl:col-span-6 p-5 rounded-xl bg-panel border border-white/[0.08]">
           <div className="flex items-center gap-2 pb-3 border-b border-white/[0.08] mb-4">
-            <Activity className="w-4 h-4 text-[#D4AF37]" />
+            <Activity className="w-4 h-4 text-brass" />
             <h2 className="font-display text-base font-semibold text-white">
               Pre-Trade & Post-Trade Discipline Check
             </h2>
@@ -160,7 +160,7 @@ export function PsychologyView({ logs, onAddLog, onDeleteLog }: PsychologyViewPr
                   type="date"
                   value={date}
                   onChange={(e) => setDate(e.target.value)}
-                  className="w-full px-2.5 py-2 rounded-lg bg-[#070A0F] border border-white/10 text-white font-mono"
+                  className="w-full px-2.5 py-2 rounded-lg bg-terminal border border-white/10 text-white font-mono"
                 />
               </div>
               <div>
@@ -169,7 +169,7 @@ export function PsychologyView({ logs, onAddLog, onDeleteLog }: PsychologyViewPr
                   id="psy-sym"
                   value={symbol}
                   onChange={(e) => setSymbol(e.target.value)}
-                  className="w-full px-2.5 py-2 rounded-lg bg-[#070A0F] border border-white/10 text-white font-mono"
+                  className="w-full px-2.5 py-2 rounded-lg bg-terminal border border-white/10 text-white font-mono"
                 >
                   {INSTRUMENTS.map((i) => <option key={i.symbol} value={i.symbol}>{i.symbol}</option>)}
                 </select>
@@ -183,7 +183,7 @@ export function PsychologyView({ logs, onAddLog, onDeleteLog }: PsychologyViewPr
                   max="10"
                   value={patienceScore}
                   onChange={(e) => setPatienceScore(Math.min(10, Math.max(1, Number(e.target.value) || 5)))}
-                  className="w-full px-2.5 py-2 rounded-lg bg-[#070A0F] border border-white/10 text-white font-mono"
+                  className="w-full px-2.5 py-2 rounded-lg bg-terminal border border-white/10 text-white font-mono"
                 />
               </div>
               <div>
@@ -195,13 +195,13 @@ export function PsychologyView({ logs, onAddLog, onDeleteLog }: PsychologyViewPr
                   max="10"
                   value={adherenceScore}
                   onChange={(e) => setAdherenceScore(Math.min(10, Math.max(1, Number(e.target.value) || 5)))}
-                  className="w-full px-2.5 py-2 rounded-lg bg-[#070A0F] border border-white/10 text-white font-mono"
+                  className="w-full px-2.5 py-2 rounded-lg bg-terminal border border-white/10 text-white font-mono"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="p-3 rounded-lg bg-[#080B10] border border-white/[0.06] space-y-2">
+              <div className="p-3 rounded-lg bg-chrome border border-white/[0.06] space-y-2">
                 <div className="font-semibold text-white">Pre-Trade Checklist</div>
                 {(
                   [
@@ -227,7 +227,7 @@ export function PsychologyView({ logs, onAddLog, onDeleteLog }: PsychologyViewPr
               </div>
 
               <div className="space-y-4">
-                <div className="p-3 rounded-lg bg-[#080B10] border border-white/[0.06] space-y-2">
+                <div className="p-3 rounded-lg bg-chrome border border-white/[0.06] space-y-2">
                   <div className="font-semibold text-white">Post-Trade Checklist</div>
                   {(
                     [
@@ -249,7 +249,7 @@ export function PsychologyView({ logs, onAddLog, onDeleteLog }: PsychologyViewPr
                   ))}
                 </div>
 
-                <div className="p-3 rounded-lg bg-[#080B10] border border-red-500/20 space-y-1.5">
+                <div className="p-3 rounded-lg bg-chrome border border-red-500/20 space-y-1.5">
                   <div className="font-semibold text-red-400">Behavioral Flags</div>
                   {(
                     [
@@ -284,13 +284,13 @@ export function PsychologyView({ logs, onAddLog, onDeleteLog }: PsychologyViewPr
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="Document mental triggers, hesitation, or patience wins..."
-                className="w-full px-3 py-2 rounded-lg bg-[#070A0F] border border-white/10 text-white"
+                className="w-full px-3 py-2 rounded-lg bg-terminal border border-white/10 text-white"
               />
             </div>
 
             <button
               type="submit"
-              className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 rounded-lg bg-[#D4AF37] hover:bg-[#E1BE4C] text-[#07090D] font-semibold cursor-pointer"
+              className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 rounded-lg bg-brass hover:bg-brass-hover text-ink font-semibold cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Save Discipline Session</span>
@@ -300,7 +300,7 @@ export function PsychologyView({ logs, onAddLog, onDeleteLog }: PsychologyViewPr
 
         {/* Discipline Trend & History */}
         <section className="xl:col-span-6 space-y-5">
-          <div className="p-5 rounded-xl bg-[#0D1118] border border-white/[0.08]">
+          <div className="p-5 rounded-xl bg-panel border border-white/[0.08]">
             <h3 className="font-display text-base font-semibold text-white mb-3">
               Violation Breakdown Over Time
             </h3>
@@ -324,7 +324,7 @@ export function PsychologyView({ logs, onAddLog, onDeleteLog }: PsychologyViewPr
             </div>
           </div>
 
-          <div className="p-5 rounded-xl bg-[#0D1118] border border-white/[0.08] space-y-3">
+          <div className="p-5 rounded-xl bg-panel border border-white/[0.08] space-y-3">
             <h3 className="font-display text-base font-semibold text-white">
               Recorded Discipline Logs ({logs.length})
             </h3>
@@ -337,14 +337,14 @@ export function PsychologyView({ logs, onAddLog, onDeleteLog }: PsychologyViewPr
                     .filter(([, v]) => v)
                     .map(([k]) => k.replace(/([A-Z])/g, ' $1'));
                   return (
-                    <div key={l.id} className="p-3.5 rounded-lg bg-[#080B10] border border-white/[0.06] text-xs space-y-1.5">
+                    <div key={l.id} className="p-3.5 rounded-lg bg-chrome border border-white/[0.06] text-xs space-y-1.5">
                       <div className="flex items-center justify-between">
                         <div className="font-mono font-semibold text-white">
                           {l.date} · {l.symbol ?? 'Session'}
                         </div>
                         <div className="flex items-center gap-3">
                           <span className="font-mono text-emerald-400">Adh {l.adherenceScore}/10</span>
-                          <span className="font-mono text-[#F3E3AD]">Pat {l.patienceScore}/10</span>
+                          <span className="font-mono text-brass-soft">Pat {l.patienceScore}/10</span>
                           <button
                             type="button"
                             onClick={() => onDeleteLog(l.id)}

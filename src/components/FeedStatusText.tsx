@@ -19,8 +19,8 @@ export function FeedStatusText({ status, provider, delayNote, error }: FeedStatu
   }
   if (status === 'delayed') {
     return (
-      <span className="inline-flex items-center gap-1.5 text-xs font-mono text-[#D4AF37] whitespace-nowrap">
-        <span className="h-1.5 w-1.5 rounded-full bg-[#D4AF37]" aria-hidden="true" />
+      <span className="inline-flex items-center gap-1.5 text-xs font-mono text-brass whitespace-nowrap">
+        <span className="h-1.5 w-1.5 rounded-full bg-brass" aria-hidden="true" />
         <span>DELAYED</span>
         {delayNote ? (
           <span className="text-slate-400 truncate max-w-[240px]">· {delayNote}</span>

@@ -64,11 +64,11 @@ export function Sidebar({
             title={collapsed && !isMobile ? item.label : undefined}
             className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               active
-                ? 'bg-[#D4AF37]/12 text-[#F3E3AD] border border-[#D4AF37]/30'
+                ? 'bg-brass/12 text-brass-soft border border-brass/30'
                 : 'text-slate-400 hover:text-white hover:bg-white/[0.04] border border-transparent'
             }`}
           >
-            <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-[#D4AF37]' : 'text-slate-400'}`} />
+            <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-brass' : 'text-slate-400'}`} />
             {(!collapsed || isMobile) && (
               <span className="truncate flex-1 text-left">{item.label}</span>
             )}
@@ -87,7 +87,7 @@ export function Sidebar({
     <>
       {/* Desktop collapsible sidebar */}
       <aside
-        className={`hidden lg:flex flex-col shrink-0 bg-[#080B10] border-r border-white/[0.08] transition-[width] duration-200 ${
+        className={`hidden lg:flex flex-col shrink-0 bg-chrome border-r border-white/[0.08] transition-[width] duration-200 ${
           collapsed ? 'w-[72px]' : 'w-[244px]'
         }`}
       >
@@ -118,7 +118,7 @@ export function Sidebar({
             onClick={onCloseMobile}
             aria-hidden="true"
           />
-          <aside className="relative w-72 max-w-[85vw] bg-[#080B10] border-r border-white/10 flex flex-col h-full z-10">
+          <aside className="relative w-72 max-w-[85vw] bg-chrome border-r border-white/10 flex flex-col h-full z-10">
             <div className="h-16 px-4 flex items-center justify-between border-b border-white/[0.08]">
               <BrandLogo />
               <button

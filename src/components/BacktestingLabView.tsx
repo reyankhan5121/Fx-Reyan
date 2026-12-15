@@ -472,7 +472,7 @@ export function BacktestingLabView({
   return (
     <div className="space-y-6">
       {/* Configuration & Strategy Setup */}
-      <section className="p-5 rounded-xl bg-[#0D1118] border border-white/[0.08] space-y-4">
+      <section className="p-5 rounded-xl bg-panel border border-white/[0.08] space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="font-display text-lg font-bold text-white">
@@ -502,7 +502,7 @@ export function BacktestingLabView({
               type="text"
               value={sessionName}
               onChange={(e) => setSessionName(e.target.value)}
-              className="w-full px-2.5 py-2 rounded-lg bg-[#070A0F] border border-white/10 text-white"
+              className="w-full px-2.5 py-2 rounded-lg bg-terminal border border-white/10 text-white"
             />
           </div>
           <div className="lg:col-span-1">
@@ -514,7 +514,7 @@ export function BacktestingLabView({
               type="text"
               value={strategyName}
               onChange={(e) => setStrategyName(e.target.value)}
-              className="w-full px-2.5 py-2 rounded-lg bg-[#070A0F] border border-white/10 text-[#F3E3AD]"
+              className="w-full px-2.5 py-2 rounded-lg bg-terminal border border-white/10 text-brass-soft"
             />
           </div>
           <div>
@@ -528,7 +528,7 @@ export function BacktestingLabView({
                 setSymbol(e.target.value);
                 setPendingPoint(null);
               }}
-              className="w-full px-2.5 py-2 rounded-lg bg-[#070A0F] border border-white/10 text-white"
+              className="w-full px-2.5 py-2 rounded-lg bg-terminal border border-white/10 text-white"
             >
               {INSTRUMENTS.map((i) => (
                 <option key={i.symbol} value={i.symbol}>
@@ -548,7 +548,7 @@ export function BacktestingLabView({
                 setTimeframe(e.target.value as Timeframe);
                 setPendingPoint(null);
               }}
-              className="w-full px-2.5 py-2 rounded-lg bg-[#070A0F] border border-white/10 text-white"
+              className="w-full px-2.5 py-2 rounded-lg bg-terminal border border-white/10 text-white"
             >
               {(['30M', '1H', '4H', '1D', '1W'] as const).map((tf) => (
                 <option key={tf} value={tf}>
@@ -568,7 +568,7 @@ export function BacktestingLabView({
               min="0"
               value={spreadPips}
               onChange={(e) => setSpreadPips(Math.max(0, Number(e.target.value) || 0))}
-              className="w-full px-2.5 py-2 rounded-lg bg-[#070A0F] border border-white/10 text-white font-mono"
+              className="w-full px-2.5 py-2 rounded-lg bg-terminal border border-white/10 text-white font-mono"
             />
           </div>
           <div>
@@ -582,7 +582,7 @@ export function BacktestingLabView({
               min="0"
               value={commissionPerLot}
               onChange={(e) => setCommissionPerLot(Math.max(0, Number(e.target.value) || 0))}
-              className="w-full px-2.5 py-2 rounded-lg bg-[#070A0F] border border-white/10 text-white font-mono"
+              className="w-full px-2.5 py-2 rounded-lg bg-terminal border border-white/10 text-white font-mono"
             />
           </div>
           <div>
@@ -593,7 +593,7 @@ export function BacktestingLabView({
               id="bt-conflict"
               value={conflictPolicy}
               onChange={(e) => setConflictPolicy(e.target.value as SameCandleConflictPolicy)}
-              className="w-full px-2.5 py-2 rounded-lg bg-[#070A0F] border border-white/10 text-white"
+              className="w-full px-2.5 py-2 rounded-lg bg-terminal border border-white/10 text-white"
             >
               <option value="conservative_sl_first">Conservative (SL First)</option>
               <option value="favorable_tp_first">Optimistic (TP First)</option>
@@ -610,7 +610,7 @@ export function BacktestingLabView({
             {/* Backtest Drawing Toolbar Rail */}
             <aside
               aria-label="Backtest Chart Drawing Tools"
-              className="w-full sm:w-11 rounded-xl bg-[#0B0F17] border border-white/[0.08] p-1.5 flex sm:flex-col items-center gap-1 overflow-x-auto sm:overflow-visible shrink-0"
+              className="w-full sm:w-11 rounded-xl bg-chrome border border-white/[0.08] p-1.5 flex sm:flex-col items-center gap-1 overflow-x-auto sm:overflow-visible shrink-0"
             >
               {BACKTEST_DRAW_TOOLS.map((tool) => {
                 const Icon = tool.icon;
@@ -627,7 +627,7 @@ export function BacktestingLabView({
                     }}
                     className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-colors cursor-pointer ${
                       active
-                        ? 'bg-[#D4AF37] text-[#07090D]'
+                        ? 'bg-brass text-ink'
                         : 'text-slate-400 hover:text-white hover:bg-white/[0.06]'
                     }`}
                   >
@@ -700,7 +700,7 @@ export function BacktestingLabView({
             </aside>
 
             {/* Replay Chart Card */}
-            <div className="flex-1 min-w-0 rounded-xl bg-[#0D1118] border border-white/[0.08] overflow-hidden flex flex-col">
+            <div className="flex-1 min-w-0 rounded-xl bg-panel border border-white/[0.08] overflow-hidden flex flex-col">
               {/* Replay Bar Controls */}
               <div className="px-4 py-2.5 border-b border-white/[0.08] flex flex-wrap items-center justify-between gap-2 bg-[#090C12]">
                 <div className="text-xs font-mono text-slate-300">
@@ -718,7 +718,7 @@ export function BacktestingLabView({
                     onClick={() => setShowTradeOverlays((v) => !v)}
                     className={`px-2 py-1 rounded text-[11px] font-mono border cursor-pointer ${
                       showTradeOverlays
-                        ? 'bg-[#D4AF37]/15 border-[#D4AF37]/40 text-[#F3E3AD]'
+                        ? 'bg-brass/15 border-brass/40 text-brass-soft'
                         : 'bg-white/[0.04] border-white/10 text-slate-400'
                     }`}
                   >
@@ -754,7 +754,7 @@ export function BacktestingLabView({
                     type="button"
                     disabled={allCandles.length === 0}
                     onClick={() => setIsPlaying((p) => !p)}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-[#D4AF37] text-[#07090D] text-xs font-semibold cursor-pointer disabled:opacity-40"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-brass text-ink text-xs font-semibold cursor-pointer disabled:opacity-40"
                   >
                     {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
                     <span>{isPlaying ? 'Pause' : 'Play'}</span>
@@ -764,7 +764,7 @@ export function BacktestingLabView({
 
               {/* Active Drawing Guidance Banner */}
               {activeTool !== 'cursor' && (
-                <div className="px-4 py-1.5 bg-[#D4AF37]/12 border-b border-[#D4AF37]/25 text-[11px] font-mono text-[#F3E3AD] flex items-center justify-between gap-2">
+                <div className="px-4 py-1.5 bg-brass/12 border-b border-brass/25 text-[11px] font-mono text-brass-soft flex items-center justify-between gap-2">
                   <span>
                     {activeTool === 'horizontal' && 'H-Line: Click anywhere on the replay chart to place level.'}
                     {activeTool === 'vertical' && 'V-Line: Click anywhere on the replay chart to mark time line.'}
@@ -794,7 +794,7 @@ export function BacktestingLabView({
 
               {/* OHLC Legend Strip */}
               {displayCandle && (
-                <div className="px-4 py-1.5 bg-[#070A0F] border-b border-white/[0.04] flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] font-mono">
+                <div className="px-4 py-1.5 bg-terminal border-b border-white/[0.04] flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] font-mono">
                   <span className="font-semibold text-white">
                     {symbol} · {timeframe}
                   </span>
@@ -820,7 +820,7 @@ export function BacktestingLabView({
                 </div>
               )}
 
-              <div className="p-1.5 bg-[#070A0F] flex-1">
+              <div className="p-1.5 bg-terminal flex-1">
                 {loading ? (
                   <div className="h-[480px] flex items-center justify-center text-xs font-mono text-slate-400">
                     Loading historical candles for {symbol}...
@@ -851,7 +851,7 @@ export function BacktestingLabView({
           </div>
 
           {/* Saved Backtest Drawings Strip */}
-          <div className="p-3.5 rounded-xl bg-[#0D1118] border border-white/[0.08]">
+          <div className="p-3.5 rounded-xl bg-panel border border-white/[0.08]">
             <div className="flex items-center justify-between gap-2 mb-2">
               <h3 className="text-xs font-semibold text-slate-300">
                 Backtest Chart Drawings ({sessionDrawings.length})
@@ -875,7 +875,7 @@ export function BacktestingLabView({
                 {sessionDrawings.map((d) => (
                   <div
                     key={d.id}
-                    className="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-[#080B10] border border-white/[0.08] text-xs font-mono text-slate-300"
+                    className="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-chrome border border-white/[0.08] text-xs font-mono text-slate-300"
                   >
                     <span className="w-2 h-2 rounded-full" style={{ backgroundColor: d.color }} />
                     <span>
@@ -900,7 +900,7 @@ export function BacktestingLabView({
         {/* Right: Direct Buy/Sell Strategy Tester + Live Winrate / Trades Taken / Mistakes */}
         <section className="xl:col-span-4 space-y-4">
           {/* Direct Buy / Sell Execution Card */}
-          <div className="p-5 rounded-xl bg-[#0D1118] border border-white/[0.08] space-y-3.5">
+          <div className="p-5 rounded-xl bg-panel border border-white/[0.08] space-y-3.5">
             <div className="flex items-center justify-between gap-2">
               <div>
                 <h3 className="font-display text-base font-semibold text-white">
@@ -925,7 +925,7 @@ export function BacktestingLabView({
                   min="2"
                   value={stopLossPips}
                   onChange={(e) => setStopLossPips(Math.max(2, Number(e.target.value) || 20))}
-                  className="w-full px-3 py-2 rounded-lg bg-[#070A0F] border border-white/10 text-white font-mono"
+                  className="w-full px-3 py-2 rounded-lg bg-terminal border border-white/10 text-white font-mono"
                 />
               </div>
               <div>
@@ -939,7 +939,7 @@ export function BacktestingLabView({
                   min="0.5"
                   value={takeProfitR}
                   onChange={(e) => setTakeProfitR(Math.max(0.5, Number(e.target.value) || 2))}
-                  className="w-full px-3 py-2 rounded-lg bg-[#070A0F] border border-white/10 text-white font-mono"
+                  className="w-full px-3 py-2 rounded-lg bg-terminal border border-white/10 text-white font-mono"
                 />
               </div>
             </div>
@@ -952,7 +952,7 @@ export function BacktestingLabView({
                   <button
                     type="button"
                     onClick={() => setSelectedMistakes([])}
-                    className="text-[#D4AF37] hover:text-[#F3E3AD] cursor-pointer"
+                    className="text-brass hover:text-brass-soft cursor-pointer"
                   >
                     Clear ({selectedMistakes.length})
                   </button>
@@ -973,7 +973,7 @@ export function BacktestingLabView({
                       className={`px-2 py-1 rounded text-[11px] border transition-colors cursor-pointer ${
                         active
                           ? 'bg-red-500/20 border-red-500/50 text-red-200 font-medium'
-                          : 'bg-[#080B10] border-white/[0.08] text-slate-400 hover:text-white'
+                          : 'bg-chrome border-white/[0.08] text-slate-400 hover:text-white'
                       }`}
                     >
                       {tag}
@@ -1015,7 +1015,7 @@ export function BacktestingLabView({
                 value={tradeNotes}
                 onChange={(e) => setTradeNotes(e.target.value)}
                 placeholder="e.g. Daily AOI retest + 30M BOS"
-                className="w-full px-3 py-1.5 rounded-lg bg-[#070A0F] border border-white/10 text-xs text-white"
+                className="w-full px-3 py-1.5 rounded-lg bg-terminal border border-white/10 text-xs text-white"
               />
             </div>
 
@@ -1044,7 +1044,7 @@ export function BacktestingLabView({
             </div>
 
             {lastExecutedTrade && (
-              <div className="p-2.5 rounded-lg bg-[#080B10] border border-white/[0.08] text-xs font-mono flex items-center justify-between gap-2">
+              <div className="p-2.5 rounded-lg bg-chrome border border-white/[0.08] text-xs font-mono flex items-center justify-between gap-2">
                 <div>
                   <span
                     className={
@@ -1066,7 +1066,7 @@ export function BacktestingLabView({
                       ? 'text-emerald-400'
                       : lastExecutedTrade.result === 'Loss'
                         ? 'text-red-400'
-                        : 'text-[#D4AF37]'
+                        : 'text-brass'
                   }`}
                 >
                   {lastExecutedTrade.result === 'Open'
@@ -1080,7 +1080,7 @@ export function BacktestingLabView({
           </div>
 
           {/* Live Backtest Performance Dashboard: Trades Taken, Win Rate, Net R, Equity Curve */}
-          <div className="p-5 rounded-xl bg-[#0D1118] border border-white/[0.08] space-y-3">
+          <div className="p-5 rounded-xl bg-panel border border-white/[0.08] space-y-3">
             <div className="flex items-center justify-between">
               <h3 className="font-display text-base font-semibold text-white">Strategy Results</h3>
               <button
@@ -1089,14 +1089,14 @@ export function BacktestingLabView({
                   setActiveSessionId(`bt-sess-${Date.now()}`);
                   setLastExecutedTrade(null);
                 }}
-                className="text-xs text-[#D4AF37] hover:text-[#F3E3AD] cursor-pointer"
+                className="text-xs text-brass hover:text-brass-soft cursor-pointer"
               >
                 New Session
               </button>
             </div>
 
             <div className="grid grid-cols-2 gap-2.5 text-xs font-mono">
-              <div className="p-2.5 rounded-lg bg-[#080B10]">
+              <div className="p-2.5 rounded-lg bg-chrome">
                 <div className="text-slate-400">Trades Taken</div>
                 <div className="text-base font-bold text-white mt-0.5 tabular-nums">
                   {metrics.sampleSize}
@@ -1106,7 +1106,7 @@ export function BacktestingLabView({
                 </div>
               </div>
 
-              <div className="p-2.5 rounded-lg bg-[#080B10]">
+              <div className="p-2.5 rounded-lg bg-chrome">
                 <div className="text-slate-400">Win Rate</div>
                 <div className="text-base font-bold text-emerald-400 mt-0.5 tabular-nums">
                   {metrics.winRate}%
@@ -1116,7 +1116,7 @@ export function BacktestingLabView({
                 </div>
               </div>
 
-              <div className="p-2.5 rounded-lg bg-[#080B10]">
+              <div className="p-2.5 rounded-lg bg-chrome">
                 <div className="text-slate-400">Net R / PF</div>
                 <div
                   className={`text-base font-bold mt-0.5 tabular-nums ${
@@ -1132,7 +1132,7 @@ export function BacktestingLabView({
                 </div>
               </div>
 
-              <div className="p-2.5 rounded-lg bg-[#080B10]">
+              <div className="p-2.5 rounded-lg bg-chrome">
                 <div className="text-slate-400">Mistake Rate</div>
                 <div
                   className={`text-base font-bold mt-0.5 tabular-nums ${
@@ -1149,7 +1149,7 @@ export function BacktestingLabView({
               </div>
             </div>
 
-            <div className="flex items-center justify-between px-2.5 py-2 rounded-lg bg-[#080B10] text-[11px] font-mono">
+            <div className="flex items-center justify-between px-2.5 py-2 rounded-lg bg-chrome text-[11px] font-mono">
               <span className="text-emerald-400">
                 Buy: {metrics.buyTrades} ({metrics.buyWinRate}% WR)
               </span>
@@ -1159,7 +1159,7 @@ export function BacktestingLabView({
             </div>
 
             {equitySvgPath && (
-              <div className="p-2.5 rounded-lg bg-[#080B10] border border-white/[0.05]">
+              <div className="p-2.5 rounded-lg bg-chrome border border-white/[0.05]">
                 <div className="text-[10px] font-mono text-slate-400 mb-1">
                   Equity Curve (Cumulative R)
                 </div>
@@ -1193,7 +1193,7 @@ export function BacktestingLabView({
         {/* Mistake Breakdown Card */}
         <section
           aria-label="Backtest Mistake Analysis"
-          className="lg:col-span-4 rounded-xl bg-[#0D1118] border border-white/[0.08] overflow-hidden"
+          className="lg:col-span-4 rounded-xl bg-panel border border-white/[0.08] overflow-hidden"
         >
           <div className="px-5 py-3.5 border-b border-white/[0.08] flex items-center justify-between">
             <h3 className="font-display text-sm font-semibold text-white">
@@ -1235,7 +1235,7 @@ export function BacktestingLabView({
         </section>
 
         {/* Simulated Trades Log (with live mistake editing) */}
-        <section className="lg:col-span-5 rounded-xl bg-[#0D1118] border border-white/[0.08] overflow-hidden">
+        <section className="lg:col-span-5 rounded-xl bg-panel border border-white/[0.08] overflow-hidden">
           <div className="px-5 py-3.5 border-b border-white/[0.08] flex items-center justify-between">
             <h3 className="font-display text-sm font-semibold text-white">
               Trades Taken ({activeSession.trades.length})
@@ -1252,7 +1252,7 @@ export function BacktestingLabView({
             <div className="overflow-x-auto max-h-72 overflow-y-auto">
               <table className="w-full text-left text-xs font-mono">
                 <thead>
-                  <tr className="border-b border-white/[0.06] bg-[#080B10] text-slate-400">
+                  <tr className="border-b border-white/[0.06] bg-chrome text-slate-400">
                     <th className="py-2 px-3">Side</th>
                     <th className="py-2 px-3">Entry / R:R</th>
                     <th className="py-2 px-3">Mistakes</th>
@@ -1306,7 +1306,7 @@ export function BacktestingLabView({
                                     className={`px-1.5 py-0.5 rounded text-[10px] border cursor-pointer ${
                                       has
                                         ? 'bg-red-500/25 border-red-500/50 text-red-200'
-                                        : 'bg-[#070A0F] border-white/10 text-slate-400'
+                                        : 'bg-terminal border-white/10 text-slate-400'
                                     }`}
                                   >
                                     {tag}
@@ -1319,7 +1319,7 @@ export function BacktestingLabView({
                         <td className="py-2 px-3 text-slate-300">
                           {t.result}
                           {t.sameCandleConflict && (
-                            <span className="text-[#D4AF37] ml-1">(Tie)</span>
+                            <span className="text-brass ml-1">(Tie)</span>
                           )}
                         </td>
                         <td
@@ -1344,7 +1344,7 @@ export function BacktestingLabView({
         </section>
 
         {/* Saved Sessions & Market Comparison */}
-        <section className="lg:col-span-3 rounded-xl bg-[#0D1118] border border-white/[0.08] overflow-hidden">
+        <section className="lg:col-span-3 rounded-xl bg-panel border border-white/[0.08] overflow-hidden">
           <div className="px-5 py-3.5 border-b border-white/[0.08]">
             <h3 className="font-display text-sm font-semibold text-white">
               Saved Sessions ({sessions.length})
@@ -1383,7 +1383,7 @@ export function BacktestingLabView({
                       setStrategyName(s.strategy);
                       setLastExecutedTrade(null);
                     }}
-                    className="text-left text-slate-300 hover:text-[#D4AF37] cursor-pointer truncate pr-2"
+                    className="text-left text-slate-300 hover:text-brass cursor-pointer truncate pr-2"
                   >
                     {s.name} ({s.symbol} · {s.trades.length})
                   </button>

@@ -10,6 +10,7 @@ import {
   type IChartApi,
   type ISeriesApi,
   type Logical,
+  type LogicalRange,
   type SeriesMarker,
   type Time,
 } from 'lightweight-charts';
@@ -47,6 +48,7 @@ interface LightweightChartCanvasProps {
   precision?: number;
   height?: number;
   fillHeight?: boolean;
+  preserveVisibleRange?: boolean;
   backgroundColor?: string;
   settings: ChartSettings;
   zones?: AoiZone[];
@@ -99,7 +101,8 @@ export function LightweightChartCanvas({
   precision = 5,
   height = 460,
   fillHeight = false,
-  backgroundColor = '#070A0F',
+  preserveVisibleRange = false,
+  backgroundColor,
   settings,
   zones = [],
   liquidityLevels = [],
@@ -120,6 +123,7 @@ export function LightweightChartCanvas({
   const chartRef = useRef<IChartApi | null>(null);
   const candleSeriesRef = useRef<ISeriesApi<'Candlestick'> | null>(null);
   const uniqueCandlesRef = useRef<Candle[]>([]);
+  const previousViewRef = useRef<{ range: LogicalRange; candleCount: number } | null>(null);
   const hoverPointRef = useRef<ChartPoint | null>(null);
   const dragPreviewAnchorRef = useRef<ChartPoint | null>(null);
   const dragStartRef = useRef<{ clientX: number; clientY: number; point: ChartPoint } | null>(null);
@@ -200,7 +204,10 @@ export function LightweightChartCanvas({
       handleScroll: !interactiveRef.current,
       handleScale: !interactiveRef.current,
       layout: {
-        background: { type: ColorType.Solid, color: backgroundColor },
+        background: {
+          type: ColorType.Solid,
+          color: backgroundColor ?? (getComputedStyle(el).getPropertyValue('--color-terminal').trim() || '#0a1425'),
+        },
         textColor: '#8B97AA',
         fontFamily: "'JetBrains Mono', monospace",
         fontSize: 11,
@@ -780,7 +787,14 @@ export function LightweightChartCanvas({
         createSeriesMarkers(candleSeries, markers);
       }
 
-      chart.timeScale().fitContent();
+      const previousView = previousViewRef.current;
+      if (preserveVisibleRange && previousView && uniqueCandles.length >= previousView.candleCount) {
+        const { range, candleCount } = previousView;
+        const shift = range.to >= candleCount - 1 ? uniqueCandles.length - candleCount : 0;
+        chart.timeScale().setVisibleLogicalRange({ from: range.from + shift, to: range.to + shift });
+      } else {
+        chart.timeScale().fitContent();
+      }
     }
 
     chart.timeScale().subscribeVisibleTimeRangeChange(() => redrawOverlay());
@@ -915,6 +929,10 @@ export function LightweightChartCanvas({
       overlay.removeEventListener('pointerup', handleOverlayPointerUp);
       overlay.removeEventListener('pointercancel', handleOverlayPointerCancel);
       observer.disconnect();
+      if (preserveVisibleRange) {
+        const range = chart.timeScale().getVisibleLogicalRange();
+        previousViewRef.current = range ? { range, candleCount: uniqueCandles.length } : null;
+      }
       chart.remove();
       chartRef.current = null;
       candleSeriesRef.current = null;
@@ -924,6 +942,7 @@ export function LightweightChartCanvas({
     precision,
     height,
     fillHeight,
+    preserveVisibleRange,
     backgroundColor,
     settings,
     zones,

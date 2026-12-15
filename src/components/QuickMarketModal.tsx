@@ -39,10 +39,10 @@ export function QuickMarketModal({
         role="dialog"
         aria-modal="true"
         aria-label="Switch Market Instrument"
-        className="w-full max-w-xl rounded-xl bg-[#0D1118] border border-white/15 overflow-hidden shadow-2xl"
+        className="w-full max-w-xl rounded-xl bg-panel border border-white/15 overflow-hidden shadow-2xl"
       >
         <div className="p-3.5 border-b border-white/[0.08] flex items-center gap-3">
-          <Search className="w-4 h-4 text-[#D4AF37] shrink-0" />
+          <Search className="w-4 h-4 text-brass shrink-0" />
           <input
             type="text"
             autoFocus
@@ -74,7 +74,7 @@ export function QuickMarketModal({
                   onClose();
                 }}
                 className={`w-full px-4 py-3 flex items-center justify-between text-left transition-colors cursor-pointer ${
-                  active ? 'bg-[#D4AF37]/12' : 'hover:bg-white/[0.04]'
+                  active ? 'bg-brass/12' : 'hover:bg-white/[0.04]'
                 }`}
               >
                 <div>

@@ -220,7 +220,7 @@ export function CommandCentreView({
       {/* SIGNATURE STARTING DASHBOARD: Institutional HUD Terminal matching reference */}
       <section
         aria-label="Primary Execution Terminal"
-        className="relative overflow-hidden rounded-xl border border-white/[0.08] bg-[#05080E]"
+        className="relative overflow-hidden rounded-xl border border-white/[0.08] bg-terminal"
         style={{
           backgroundImage:
             'radial-gradient(circle at 72% 45%, rgba(30, 64, 175, 0.10), transparent 55%), linear-gradient(to right, rgba(255,255,255,0.028) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.028) 1px, transparent 1px)',
@@ -228,15 +228,15 @@ export function CommandCentreView({
         }}
       >
         {/* Architectural HUD Corners */}
-        <span className="pointer-events-none absolute top-2.5 left-2.5 w-3 h-3 border-t border-l border-[#D4AF37]/50" aria-hidden="true" />
-        <span className="pointer-events-none absolute top-2.5 right-2.5 w-3 h-3 border-t border-r border-[#D4AF37]/50" aria-hidden="true" />
-        <span className="pointer-events-none absolute bottom-12 left-2.5 w-3 h-3 border-b border-l border-[#D4AF37]/35" aria-hidden="true" />
-        <span className="pointer-events-none absolute bottom-12 right-2.5 w-3 h-3 border-b border-r border-[#D4AF37]/35" aria-hidden="true" />
+        <span className="pointer-events-none absolute top-2.5 left-2.5 w-3 h-3 border-t border-l border-brass/50" aria-hidden="true" />
+        <span className="pointer-events-none absolute top-2.5 right-2.5 w-3 h-3 border-t border-r border-brass/50" aria-hidden="true" />
+        <span className="pointer-events-none absolute bottom-12 left-2.5 w-3 h-3 border-b border-l border-brass/35" aria-hidden="true" />
+        <span className="pointer-events-none absolute bottom-12 right-2.5 w-3 h-3 border-b border-r border-brass/35" aria-hidden="true" />
 
         {/* Top Row: Left Instrument + Live Price | Right Precision Statement + Timeframe */}
         <div className="px-6 pt-5 pb-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 border-b border-white/[0.06]">
           <div className="flex flex-wrap items-center gap-4">
-            <div className="w-11 h-11 rounded-xl bg-[#0C121D] border border-[#D4AF37]/40 flex items-center justify-center font-display font-bold text-[#F3E3AD] text-sm shrink-0">
+            <div className="w-11 h-11 rounded-xl bg-panel border border-brass/40 flex items-center justify-center font-display font-bold text-brass-soft text-sm shrink-0">
               {selectedSymbol.slice(0, 2)}
             </div>
             <div>
@@ -283,10 +283,10 @@ export function CommandCentreView({
 
           <div className="flex flex-col lg:items-end gap-2">
             <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white">
-              Trade With <span className="text-[#D4AF37]">Precision.</span>
+              Trade With <span className="text-brass">Precision.</span>
             </h2>
             <div className="flex flex-wrap items-center gap-3">
-              <div className="inline-flex items-center gap-1 p-0.5 rounded-lg bg-[#0B101A] border border-white/[0.08]">
+              <div className="inline-flex items-center gap-1 p-0.5 rounded-lg bg-chrome border border-white/[0.08]">
                 {HERO_TIMEFRAMES.map((tf) => (
                   <button
                     key={tf}
@@ -294,7 +294,7 @@ export function CommandCentreView({
                     onClick={() => onUpdateChartSettings({ timeframe: tf })}
                     className={`px-2 py-0.5 rounded text-[11px] font-mono font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                       chartSettings.timeframe === tf
-                        ? 'bg-[#D4AF37] text-[#07090D]'
+                        ? 'bg-brass text-ink'
                         : 'text-slate-400 hover:text-white'
                     }`}
                   >
@@ -314,7 +314,7 @@ export function CommandCentreView({
           <div className="w-full lg:pl-[284px]">
             {candlesLoading ? (
               <div className="h-[430px] flex flex-col items-center justify-center gap-3 text-slate-400">
-                <div className="w-8 h-8 rounded-full border-2 border-[#D4AF37]/30 border-t-[#D4AF37] animate-spin" />
+                <div className="w-8 h-8 rounded-full border-2 border-brass/30 border-t-brass animate-spin" />
                 <span className="text-xs font-mono">Loading {selectedSymbol} candles...</span>
               </div>
             ) : candles.length === 0 ? (
@@ -332,7 +332,6 @@ export function CommandCentreView({
                 candles={candles}
                 precision={precision}
                 height={430}
-                backgroundColor="#05080E"
                 settings={{
                   ...chartSettings,
                   showLiquidity: false,
@@ -348,7 +347,7 @@ export function CommandCentreView({
           </div>
 
           {/* Floating Glassmorphic AOI Risk & Setup Desk (Zero Buy/Sell buttons) */}
-          <div className="lg:absolute lg:top-5 lg:left-5 lg:w-[276px] p-4 lg:rounded-xl bg-[#0B1019]/92 backdrop-blur-md border-t lg:border border-white/12 shadow-2xl z-10">
+          <div className="lg:absolute lg:top-5 lg:left-5 lg:w-[276px] p-4 lg:rounded-xl bg-chrome/92 backdrop-blur-md border-t lg:border border-white/12 shadow-2xl z-10">
             <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-white/[0.08]">
               <div>
                 <div className="text-xs font-display font-semibold text-white">AOI Setup Desk</div>
@@ -360,7 +359,7 @@ export function CommandCentreView({
                         ? 'text-emerald-400 font-semibold'
                         : aoiAnalysis?.bias === 'Bearish'
                           ? 'text-red-400 font-semibold'
-                          : 'text-[#D4AF37] font-semibold'
+                          : 'text-brass font-semibold'
                     }
                   >
                     {aoiAnalysis?.bias ?? 'Evaluating'}
@@ -371,7 +370,7 @@ export function CommandCentreView({
               <button
                 type="button"
                 onClick={() => setOrderMode(orderMode === 'Market' ? 'AOI Limit' : 'Market')}
-                className="text-[11px] font-mono text-[#D4AF37] hover:text-[#F3E3AD] px-2 py-1 rounded bg-[#D4AF37]/10 border border-[#D4AF37]/25 whitespace-nowrap cursor-pointer"
+                className="text-[11px] font-mono text-brass hover:text-brass-soft px-2 py-1 rounded bg-brass/10 border border-brass/25 whitespace-nowrap cursor-pointer"
               >
                 {orderMode}
               </button>
@@ -391,7 +390,7 @@ export function CommandCentreView({
                     step="0.25"
                     value={riskPercent}
                     onChange={(e) => setRiskPercent(Math.max(0.1, Number(e.target.value) || 0.5))}
-                    className="w-16 text-right font-mono text-white bg-white/[0.05] border border-white/10 rounded px-2 py-1 focus:outline-none focus:border-[#D4AF37]"
+                    className="w-16 text-right font-mono text-white bg-white/[0.05] border border-white/10 rounded px-2 py-1 focus:outline-none focus:border-brass"
                   />
                   <span className="font-mono text-slate-400 tabular-nums">
                     (${((accountBalance * riskPercent) / 100).toFixed(0)})
@@ -411,7 +410,7 @@ export function CommandCentreView({
                   step="1"
                   value={customStopPips}
                   onChange={(e) => setCustomStopPips(Math.max(2, Number(e.target.value) || 20))}
-                  className="w-20 text-right font-mono text-white bg-white/[0.05] border border-white/10 rounded px-2 py-1 focus:outline-none focus:border-[#D4AF37]"
+                  className="w-20 text-right font-mono text-white bg-white/[0.05] border border-white/10 rounded px-2 py-1 focus:outline-none focus:border-brass"
                 />
               </div>
 
@@ -427,7 +426,7 @@ export function CommandCentreView({
                   step="0.5"
                   value={targetRR}
                   onChange={(e) => setTargetRR(Math.max(1, Number(e.target.value) || 2))}
-                  className="w-20 text-right font-mono text-white bg-white/[0.05] border border-white/10 rounded px-2 py-1 focus:outline-none focus:border-[#D4AF37]"
+                  className="w-20 text-right font-mono text-white bg-white/[0.05] border border-white/10 rounded px-2 py-1 focus:outline-none focus:border-brass"
                 />
               </div>
 
@@ -452,7 +451,7 @@ export function CommandCentreView({
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="text-slate-400">Position Size</span>
-                  <span className="font-mono font-semibold text-[#F3E3AD] tabular-nums">
+                  <span className="font-mono font-semibold text-brass-soft tabular-nums">
                     {riskCalc?.valid ? `${riskCalc.positionLots.toFixed(2)} lots` : '—'}
                   </span>
                 </div>
@@ -469,7 +468,7 @@ export function CommandCentreView({
                       (setupWinEval?.winChancePercent ?? 0) >= 60
                         ? 'text-emerald-400'
                         : (setupWinEval?.winChancePercent ?? 0) >= 45
-                          ? 'text-[#D4AF37]'
+                          ? 'text-brass'
                           : 'text-red-400'
                     }`}
                   >
@@ -484,7 +483,7 @@ export function CommandCentreView({
                 type="button"
                 disabled={!riskCalc?.valid}
                 onClick={handleRecordSetup}
-                className="w-full mt-2 py-2.5 px-3 rounded-lg bg-[#D4AF37] hover:bg-[#E1BE4C] text-[#07090D] text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-1.5"
+                className="w-full mt-2 py-2.5 px-3 rounded-lg bg-brass hover:bg-brass-hover text-ink text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-1.5"
               >
                 <ShieldCheck className="w-3.5 h-3.5" />
                 <span>
@@ -527,7 +526,7 @@ export function CommandCentreView({
                   type="button"
                   onClick={() => onSelectSymbol(sym)}
                   className={`flex items-center gap-2 text-xs font-mono transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                    active ? 'text-[#D4AF37]' : 'text-slate-300 hover:text-white'
+                    active ? 'text-brass' : 'text-slate-300 hover:text-white'
                   }`}
                 >
                   <span className="font-semibold">{sym}</span>
@@ -553,11 +552,11 @@ export function CommandCentreView({
       <section
         aria-label="Top High-Probability Setups"
         data-testid="high-probability-setups-panel"
-        className="p-5 rounded-xl bg-[#0D1118] border border-[#D4AF37]/25 space-y-4"
+        className="p-5 rounded-xl bg-panel border border-brass/25 space-y-4"
       >
         <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-white/[0.06]">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-[#D4AF37]/15 border border-[#D4AF37]/40 flex items-center justify-center text-[#D4AF37]">
+            <div className="w-8 h-8 rounded-lg bg-brass/15 border border-brass/40 flex items-center justify-center text-brass">
               <Sparkles className="w-4 h-4" />
             </div>
             <div>
@@ -577,13 +576,13 @@ export function CommandCentreView({
               onClick={onRescanMarkets}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-xs text-slate-200 cursor-pointer disabled:opacity-50"
             >
-              <RefreshCw className={`w-3.5 h-3.5 text-[#D4AF37] ${scanning ? 'animate-spin' : ''}`} />
+              <RefreshCw className={`w-3.5 h-3.5 text-brass ${scanning ? 'animate-spin' : ''}`} />
               <span>{scanning ? 'Scanning Markets...' : 'Rescan Markets'}</span>
             </button>
             <button
               type="button"
               onClick={() => onNavigate('scanner', 'scan')}
-              className="inline-flex items-center gap-1 text-xs font-medium text-[#D4AF37] hover:text-[#F3E3AD] cursor-pointer"
+              className="inline-flex items-center gap-1 text-xs font-medium text-brass hover:text-brass-soft cursor-pointer"
             >
               <span>Full Scanner</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -596,14 +595,14 @@ export function CommandCentreView({
             Scanning 18 global markets for ≥80% probability AOI setups...
           </div>
         ) : topHighProbSetups.length === 0 ? (
-          <div className="p-4 rounded-lg bg-[#080B10] border border-white/[0.06] flex flex-wrap items-center justify-between gap-3">
+          <div className="p-4 rounded-lg bg-chrome border border-white/[0.06] flex flex-wrap items-center justify-between gap-3">
             <div className="text-xs text-slate-400">
-              No scanned markets currently meet the strict <span className="text-[#F3E3AD] font-semibold">80%+ institutional AOI threshold</span> ({scanResults.length} markets checked). Use the AOI Scanner to monitor developing pairs without forcing low-odds setups.
+              No scanned markets currently meet the strict <span className="text-brass-soft font-semibold">80%+ institutional AOI threshold</span> ({scanResults.length} markets checked). Use the AOI Scanner to monitor developing pairs without forcing low-odds setups.
             </div>
             <button
               type="button"
               onClick={() => onNavigate('scanner', 'scan')}
-              className="px-3 py-1.5 rounded-lg bg-[#D4AF37] text-[#07090D] text-xs font-semibold cursor-pointer shrink-0"
+              className="px-3 py-1.5 rounded-lg bg-brass text-ink text-xs font-semibold cursor-pointer shrink-0"
             >
               View All Developing Setups
             </button>
@@ -618,7 +617,7 @@ export function CommandCentreView({
               return (
                 <div
                   key={analysis.symbol}
-                  className="p-4 rounded-xl bg-[#080B10] border border-white/[0.08] hover:border-[#D4AF37]/40 transition-colors flex flex-col justify-between gap-3"
+                  className="p-4 rounded-xl bg-chrome border border-white/[0.08] hover:border-brass/40 transition-colors flex flex-col justify-between gap-3"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div>
@@ -643,12 +642,12 @@ export function CommandCentreView({
                       <div className="font-mono text-xl font-bold text-emerald-400 tabular-nums">
                         {evaluation.winChancePercent}%
                       </div>
-                      <div className="text-[10px] font-mono text-[#D4AF37]">Win Chance</div>
+                      <div className="text-[10px] font-mono text-brass">Win Chance</div>
                     </div>
                   </div>
 
                   {plan && (
-                    <div className="grid grid-cols-3 gap-2 p-2.5 rounded-lg bg-[#0C1018] border border-white/[0.05] text-[11px] font-mono tabular-nums">
+                    <div className="grid grid-cols-3 gap-2 p-2.5 rounded-lg bg-chrome border border-white/[0.05] text-[11px] font-mono tabular-nums">
                       <div>
                         <div className="text-slate-500">Entry</div>
                         <div className="text-white font-semibold">{plan.entry.toFixed(prec)}</div>
@@ -680,7 +679,7 @@ export function CommandCentreView({
                         onSelectSymbol(analysis.symbol);
                         onNavigate('markets', 'terminal');
                       }}
-                      className="flex-1 py-1.5 rounded-lg bg-[#D4AF37] hover:bg-[#E1BE4C] text-xs text-[#07090D] font-semibold cursor-pointer transition-colors"
+                      className="flex-1 py-1.5 rounded-lg bg-brass hover:bg-brass-hover text-xs text-ink font-semibold cursor-pointer transition-colors"
                     >
                       Open Chart
                     </button>
@@ -694,7 +693,7 @@ export function CommandCentreView({
 
       {/* Executive Performance KPI Strip (computed strictly from actual recorded trades) */}
       <section aria-label="Portfolio Key Metrics" className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-4 rounded-xl bg-[#0D1118] border border-white/[0.08]">
+        <div className="p-4 rounded-xl bg-panel border border-white/[0.08]">
           <div className="text-xs text-slate-400">Net R-Multiple</div>
           <div
             className={`mt-1.5 font-mono text-2xl font-bold tabular-nums ${
@@ -709,7 +708,7 @@ export function CommandCentreView({
           </div>
         </div>
 
-        <div className="p-4 rounded-xl bg-[#0D1118] border border-white/[0.08]">
+        <div className="p-4 rounded-xl bg-panel border border-white/[0.08]">
           <div className="text-xs text-slate-400">Win Rate</div>
           <div className="mt-1.5 font-mono text-2xl font-bold text-white tabular-nums">
             {analytics.winRate.toFixed(1)}%
@@ -719,9 +718,9 @@ export function CommandCentreView({
           </div>
         </div>
 
-        <div className="p-4 rounded-xl bg-[#0D1118] border border-white/[0.08]">
+        <div className="p-4 rounded-xl bg-panel border border-white/[0.08]">
           <div className="text-xs text-slate-400">Profit Factor</div>
-          <div className="mt-1.5 font-mono text-2xl font-bold text-[#F3E3AD] tabular-nums">
+          <div className="mt-1.5 font-mono text-2xl font-bold text-brass-soft tabular-nums">
             {analytics.profitFactor.toFixed(2)}
           </div>
           <div className="mt-1 text-xs font-mono text-slate-500 tabular-nums">
@@ -730,7 +729,7 @@ export function CommandCentreView({
           </div>
         </div>
 
-        <div className="p-4 rounded-xl bg-[#0D1118] border border-white/[0.08]">
+        <div className="p-4 rounded-xl bg-panel border border-white/[0.08]">
           <div className="text-xs text-slate-400">Max Drawdown</div>
           <div className="mt-1.5 font-mono text-2xl font-bold text-red-400 tabular-nums">
             -{analytics.maxDrawdownR.toFixed(2)}R
@@ -744,12 +743,12 @@ export function CommandCentreView({
       {/* Split Grid: AOI Swing Engine Snapshot + Active Watchlist & Recent Journal */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
         {/* AOI Strategy Live Engine Card */}
-        <section className="xl:col-span-7 p-5 rounded-xl bg-[#0D1118] border border-white/[0.08] flex flex-col justify-between">
+        <section className="xl:col-span-7 p-5 rounded-xl bg-panel border border-white/[0.08] flex flex-col justify-between">
           <div>
             <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/[0.06]">
               <div>
                 <div className="flex items-center gap-2">
-                  <Crosshair className="w-4 h-4 text-[#D4AF37]" />
+                  <Crosshair className="w-4 h-4 text-brass" />
                   <h3 className="font-display text-base font-semibold text-white">
                     AOI Strategy Engine · {selectedSymbol}
                   </h3>
@@ -761,7 +760,7 @@ export function CommandCentreView({
               <button
                 type="button"
                 onClick={() => onNavigate('scanner', 'scan')}
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#D4AF37] hover:text-[#F3E3AD] whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-brass hover:text-brass-soft whitespace-nowrap cursor-pointer"
               >
                 <span>Open Scanner</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -778,7 +777,7 @@ export function CommandCentreView({
               </div>
             ) : (
               <div className="mt-4 space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-lg bg-[#080B10] border border-white/[0.06]">
+                <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-lg bg-chrome border border-white/[0.06]">
                   <div className="flex items-center gap-3">
                     {aoiAnalysis.bias === 'Bullish' ? (
                       <TrendingUp className="w-5 h-5 text-emerald-400" />
@@ -797,7 +796,7 @@ export function CommandCentreView({
                             aoiAnalysis.classification === 'Confirmed'
                               ? 'text-emerald-400'
                               : aoiAnalysis.classification === 'Developing'
-                                ? 'text-[#D4AF37]'
+                                ? 'text-brass'
                                 : 'text-red-400'
                           }`}
                         >
@@ -813,7 +812,7 @@ export function CommandCentreView({
                       {aoiAnalysis.score}/100
                     </div>
                     {aoiAnalysis.scoreCappedByGate && (
-                      <div className="text-[11px] text-[#D4AF37]">Gated by mandatory rule</div>
+                      <div className="text-[11px] text-brass">Gated by mandatory rule</div>
                     )}
                   </div>
                 </div>
@@ -839,7 +838,7 @@ export function CommandCentreView({
                             : cond.state === 'Failed'
                               ? 'text-red-400'
                               : cond.state === 'Waiting'
-                                ? 'text-[#D4AF37]'
+                                ? 'text-brass'
                                 : 'text-slate-500'
                         }`}
                       >
@@ -855,13 +854,13 @@ export function CommandCentreView({
 
         {/* Right Column: Watchlist Pulse & Recent Journal */}
         <section className="xl:col-span-5 space-y-6">
-          <div className="p-5 rounded-xl bg-[#0D1118] border border-white/[0.08]">
+          <div className="p-5 rounded-xl bg-panel border border-white/[0.08]">
             <div className="flex items-center justify-between pb-3 border-b border-white/[0.06]">
               <h3 className="font-display text-base font-semibold text-white">Watchlist Focus</h3>
               <button
                 type="button"
                 onClick={() => onNavigate('markets', 'alerts')}
-                className="text-xs text-[#D4AF37] hover:text-[#F3E3AD] cursor-pointer"
+                className="text-xs text-brass hover:text-brass-soft cursor-pointer"
               >
                 Manage Watchlist
               </button>
@@ -909,13 +908,13 @@ export function CommandCentreView({
             </div>
           </div>
 
-          <div className="p-5 rounded-xl bg-[#0D1118] border border-white/[0.08]">
+          <div className="p-5 rounded-xl bg-panel border border-white/[0.08]">
             <div className="flex items-center justify-between pb-3 border-b border-white/[0.06]">
               <h3 className="font-display text-base font-semibold text-white">Recent Executions</h3>
               <button
                 type="button"
                 onClick={() => onNavigate('journal', 'log')}
-                className="text-xs text-[#D4AF37] hover:text-[#F3E3AD] cursor-pointer"
+                className="text-xs text-brass hover:text-brass-soft cursor-pointer"
               >
                 Full Journal
               </button>
@@ -947,7 +946,7 @@ export function CommandCentreView({
                             : t.result === 'Loss'
                               ? 'text-red-400'
                               : t.result === 'Open'
-                                ? 'text-[#D4AF37]'
+                                ? 'text-brass'
                                 : 'text-slate-300'
                         }`}
                       >

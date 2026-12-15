@@ -85,10 +85,10 @@ export function RiskCalculatorView({
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
       {/* Inputs Card */}
-      <section className="lg:col-span-6 p-6 rounded-xl bg-[#0D1118] border border-white/[0.08] space-y-5">
+      <section className="lg:col-span-6 p-6 rounded-xl bg-panel border border-white/[0.08] space-y-5">
         <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
           <div className="flex items-center gap-2">
-            <Calculator className="w-4 h-4 text-[#D4AF37]" />
+            <Calculator className="w-4 h-4 text-brass" />
             <h2 className="font-display text-lg font-bold text-white">
               Position Size & Risk Calculator
             </h2>
@@ -97,7 +97,7 @@ export function RiskCalculatorView({
             <button
               type="button"
               onClick={handleUseLivePrice}
-              className="text-xs font-mono text-[#D4AF37] hover:text-[#F3E3AD] cursor-pointer"
+              className="text-xs font-mono text-brass hover:text-brass-soft cursor-pointer"
             >
               Fill {symbol} ({liveQuote.price})
             </button>
@@ -111,7 +111,7 @@ export function RiskCalculatorView({
               id="rc-symbol"
               value={symbol}
               onChange={(e) => setSymbol(e.target.value)}
-              className="w-full px-3 py-2.5 rounded-lg bg-[#070A0F] border border-white/10 text-white font-mono"
+              className="w-full px-3 py-2.5 rounded-lg bg-terminal border border-white/10 text-white font-mono"
             >
               {INSTRUMENTS.map((i) => (
                 <option key={i.symbol} value={i.symbol}>
@@ -131,7 +131,7 @@ export function RiskCalculatorView({
                   accountCurrency: e.target.value as 'USD' | 'EUR' | 'GBP',
                 })
               }
-              className="w-full px-3 py-2.5 rounded-lg bg-[#070A0F] border border-white/10 text-white font-mono"
+              className="w-full px-3 py-2.5 rounded-lg bg-terminal border border-white/10 text-white font-mono"
             >
               <option value="USD">USD ($)</option>
               <option value="EUR">EUR (€)</option>
@@ -152,7 +152,7 @@ export function RiskCalculatorView({
                 const val = Number(e.target.value);
                 if (val > 0) onUpdateAccountSettings({ accountBalance: val });
               }}
-              className="w-full px-3 py-2.5 rounded-lg bg-[#070A0F] border border-white/10 text-white font-mono"
+              className="w-full px-3 py-2.5 rounded-lg bg-terminal border border-white/10 text-white font-mono"
             />
           </div>
 
@@ -170,7 +170,7 @@ export function RiskCalculatorView({
                 const val = Number(e.target.value);
                 if (val > 0) onUpdateAccountSettings({ defaultRiskPercent: val });
               }}
-              className="w-full px-3 py-2.5 rounded-lg bg-[#070A0F] border border-white/10 text-white font-mono"
+              className="w-full px-3 py-2.5 rounded-lg bg-terminal border border-white/10 text-white font-mono"
             />
           </div>
 
@@ -182,7 +182,7 @@ export function RiskCalculatorView({
               step="any"
               value={entryInput}
               onChange={(e) => setEntryInput(e.target.value)}
-              className="w-full px-3 py-2.5 rounded-lg bg-[#070A0F] border border-white/10 text-white font-mono"
+              className="w-full px-3 py-2.5 rounded-lg bg-terminal border border-white/10 text-white font-mono"
             />
           </div>
 
@@ -194,7 +194,7 @@ export function RiskCalculatorView({
               step="any"
               value={slInput}
               onChange={(e) => setSlInput(e.target.value)}
-              className="w-full px-3 py-2.5 rounded-lg bg-[#070A0F] border border-white/10 text-white font-mono"
+              className="w-full px-3 py-2.5 rounded-lg bg-terminal border border-white/10 text-white font-mono"
             />
           </div>
 
@@ -206,7 +206,7 @@ export function RiskCalculatorView({
               step="any"
               value={tpInput}
               onChange={(e) => setTpInput(e.target.value)}
-              className="w-full px-3 py-2.5 rounded-lg bg-[#070A0F] border border-white/10 text-white font-mono"
+              className="w-full px-3 py-2.5 rounded-lg bg-terminal border border-white/10 text-white font-mono"
             />
           </div>
 
@@ -221,13 +221,13 @@ export function RiskCalculatorView({
               value={quoteRateOverride}
               onChange={(e) => setQuoteRateOverride(e.target.value)}
               placeholder="Auto-calculated"
-              className="w-full px-3 py-2.5 rounded-lg bg-[#070A0F] border border-white/10 text-white font-mono"
+              className="w-full px-3 py-2.5 rounded-lg bg-terminal border border-white/10 text-white font-mono"
             />
           </div>
         </div>
 
         {inst && (
-          <div className="p-3.5 rounded-lg bg-[#080B10] border border-white/[0.06] text-xs font-mono text-slate-400 space-y-1">
+          <div className="p-3.5 rounded-lg bg-chrome border border-white/[0.06] text-xs font-mono text-slate-400 space-y-1">
             <div>
               Contract Size: <span className="text-white">{inst.contractSize.toLocaleString()}</span> units / 1.0 lot · Pip Size:{' '}
               <span className="text-white">{inst.pipSize}</span>
@@ -241,7 +241,7 @@ export function RiskCalculatorView({
       </section>
 
       {/* Outputs Card */}
-      <section className="lg:col-span-6 p-6 rounded-xl bg-[#0D1118] border border-white/[0.08] space-y-5">
+      <section className="lg:col-span-6 p-6 rounded-xl bg-panel border border-white/[0.08] space-y-5">
         <div className="border-b border-white/[0.08] pb-3 flex items-center justify-between">
           <h2 className="font-display text-lg font-bold text-white">Calculated Execution Sizing</h2>
           {result.valid && (
@@ -262,11 +262,11 @@ export function RiskCalculatorView({
         ) : (
           <>
             <div className="grid grid-cols-2 gap-4">
-              <div className="p-4 rounded-xl bg-[#080B10] border border-[#D4AF37]/30">
+              <div className="p-4 rounded-xl bg-chrome border border-brass/30">
                 <div className="text-xs text-slate-400">Position Size (Lots)</div>
                 <div
                   data-testid="risk-output-lots"
-                  className="mt-1 font-mono text-3xl font-bold text-[#F3E3AD] tabular-nums"
+                  className="mt-1 font-mono text-3xl font-bold text-brass-soft tabular-nums"
                 >
                   {result.positionLots.toFixed(2)}
                 </div>
@@ -275,7 +275,7 @@ export function RiskCalculatorView({
                 </div>
               </div>
 
-              <div className="p-4 rounded-xl bg-[#080B10] border border-white/[0.06]">
+              <div className="p-4 rounded-xl bg-chrome border border-white/[0.06]">
                 <div className="text-xs text-slate-400">Monetary Risk</div>
                 <div
                   data-testid="risk-output-money"
@@ -288,7 +288,7 @@ export function RiskCalculatorView({
                 </div>
               </div>
 
-              <div className="p-4 rounded-xl bg-[#080B10] border border-white/[0.06]">
+              <div className="p-4 rounded-xl bg-chrome border border-white/[0.06]">
                 <div className="text-xs text-slate-400">Stop Distance</div>
                 <div
                   data-testid="risk-output-pips"
@@ -301,7 +301,7 @@ export function RiskCalculatorView({
                 </div>
               </div>
 
-              <div className="p-4 rounded-xl bg-[#080B10] border border-white/[0.06]">
+              <div className="p-4 rounded-xl bg-chrome border border-white/[0.06]">
                 <div className="text-xs text-slate-400">Potential Reward & R:R</div>
                 <div className="mt-1 font-mono text-2xl font-bold text-emerald-400 tabular-nums">
                   {result.potentialReward !== null

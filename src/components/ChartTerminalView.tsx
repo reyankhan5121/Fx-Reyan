@@ -153,6 +153,10 @@ export function ChartTerminalView({
   const [evalTp, setEvalTp] = useState<number>(liveMidPrice + pipSize * 60);
 
   useEffect(() => {
+    setHoveredCandle(null);
+  }, [selectedSymbol, chartSettings.timeframe]);
+
+  useEffect(() => {
     if (latestChartBracket && latestChartBracket.stopLoss && latestChartBracket.takeProfit) {
       setEvalDirection(latestChartBracket.direction ?? 'Buy');
       setEvalEntry(Number(latestChartBracket.price1.toFixed(precision)));
@@ -335,16 +339,16 @@ export function ChartTerminalView({
       )}
 
       {/* Top TradingView Control Bar */}
-      <div className="relative rounded-xl bg-[#0B0F17] border border-white/[0.08] px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <div className="relative rounded-xl bg-chrome border border-white/[0.08] px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
         {/* Left: Symbol Dropdown Trigger + Live Price + Timeframes */}
         <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
           <button
             type="button"
             onClick={() => setMarketsOpen((v) => !v)}
             aria-label="Toggle Market Directory"
-            className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#121824] hover:bg-[#192133] border border-white/10 text-left cursor-pointer transition-colors"
+            className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-raised hover:bg-raised-hover border border-white/10 text-left cursor-pointer transition-colors"
           >
-            <Search className="w-3.5 h-3.5 text-[#D4AF37]" />
+            <Search className="w-3.5 h-3.5 text-brass" />
             <span className="font-display font-bold text-sm text-white">{selectedSymbol}</span>
             <span className="hidden md:inline text-xs text-slate-400">{inst?.name}</span>
             <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
@@ -354,7 +358,7 @@ export function ChartTerminalView({
             type="button"
             onClick={() => onToggleWatchlist(selectedSymbol)}
             aria-label={isInWatchlist ? 'Remove from watchlist' : 'Add to watchlist'}
-            className="p-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] text-[#D4AF37] cursor-pointer"
+            className="p-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] text-brass cursor-pointer"
           >
             {isInWatchlist ? (
               <BookmarkCheck className="w-4 h-4" />
@@ -366,7 +370,7 @@ export function ChartTerminalView({
           <div className="h-5 w-px bg-white/10 hidden sm:block" />
 
           {/* Timeframes */}
-          <div className="flex items-center gap-1 p-0.5 rounded-lg bg-[#070A0F] border border-white/[0.08]">
+          <div className="flex items-center gap-1 p-0.5 rounded-lg bg-terminal border border-white/[0.08]">
             {TIMEFRAMES.map((tf) => (
               <button
                 key={tf}
@@ -374,7 +378,7 @@ export function ChartTerminalView({
                 onClick={() => onUpdateChartSettings({ timeframe: tf })}
                 className={`px-2 py-1 rounded text-xs font-mono font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                   chartSettings.timeframe === tf
-                    ? 'bg-[#D4AF37] text-[#07090D]'
+                    ? 'bg-brass text-ink'
                     : 'text-slate-400 hover:text-white'
                 }`}
               >
@@ -418,20 +422,24 @@ export function ChartTerminalView({
 
         {/* Right: Feed + Setup Win-Chance + AI + Inspector Toggle */}
         <div className="flex flex-wrap items-center gap-2">
-          <FeedStatusText
-            status={quote?.status ?? candlesStatus}
-            provider={quote?.provider ?? candlesProvider}
-            delayNote={quote?.delayNote ?? candlesDelayNote}
-            error={quote?.error ?? candlesError}
-          />
+          {candlesLoading ? (
+            <span className="text-xs font-mono text-slate-400">Loading chart feed…</span>
+          ) : (
+            <FeedStatusText
+              status={candlesStatus}
+              provider={candlesProvider}
+              delayNote={candlesDelayNote}
+              error={candlesError}
+            />
+          )}
 
           <button
             type="button"
             onClick={() => setInspectorOpen((v) => !v)}
             className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-mono font-semibold cursor-pointer transition-colors ${
               inspectorOpen
-                ? 'bg-[#D4AF37]/15 border-[#D4AF37]/40 text-[#F3E3AD]'
-                : 'bg-[#11161F] border-white/10 text-slate-300 hover:text-white'
+                ? 'bg-brass/15 border-brass/40 text-brass-soft'
+                : 'bg-raised border-white/10 text-slate-300 hover:text-white'
             }`}
           >
             <PanelRight className="w-3.5 h-3.5" />
@@ -451,7 +459,7 @@ export function ChartTerminalView({
                   takeProfit: evalTp,
                 })
               }
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#D4AF37] hover:bg-[#E1BE4C] text-[#07090D] text-xs font-semibold cursor-pointer transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brass hover:bg-brass-hover text-ink text-xs font-semibold cursor-pointer transition-colors"
             >
               <Bot className="w-3.5 h-3.5" />
               <span>Ask AI</span>
@@ -461,7 +469,7 @@ export function ChartTerminalView({
 
         {/* Floating Market Directory Popover (42 instruments) */}
         {marketsOpen && (
-          <div className="absolute left-3 top-[60px] z-40 w-[340px] max-w-[92vw] rounded-xl bg-[#0D1118] border border-white/15 shadow-2xl overflow-hidden">
+          <div className="absolute left-3 top-[60px] z-40 w-[340px] max-w-[92vw] rounded-xl bg-panel border border-white/15 shadow-2xl overflow-hidden">
             <div className="p-3 border-b border-white/[0.08] space-y-2.5">
               <div className="flex items-center justify-between">
                 <span className="font-display text-xs font-semibold text-white">
@@ -484,7 +492,7 @@ export function ChartTerminalView({
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search EURUSD, XAUUSD, BTC..."
                   aria-label="Search markets"
-                  className="w-full pl-8 pr-3 py-1.5 rounded-lg bg-[#070A0F] border border-white/10 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-[#D4AF37]"
+                  className="w-full pl-8 pr-3 py-1.5 rounded-lg bg-terminal border border-white/10 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-brass"
                 />
               </div>
               <div className="flex flex-wrap gap-1">
@@ -495,7 +503,7 @@ export function ChartTerminalView({
                     onClick={() => setCategoryFilter(cat)}
                     className={`px-2 py-0.5 rounded text-[10px] font-medium cursor-pointer ${
                       categoryFilter === cat
-                        ? 'bg-[#D4AF37] text-[#07090D] font-semibold'
+                        ? 'bg-brass text-ink font-semibold'
                         : 'bg-white/[0.04] text-slate-400 hover:text-white'
                     }`}
                   >
@@ -519,7 +527,7 @@ export function ChartTerminalView({
                       setMarketsOpen(false);
                     }}
                     className={`w-full px-3.5 py-2 flex items-center justify-between gap-2 text-left cursor-pointer ${
-                      active ? 'bg-[#D4AF37]/12' : 'hover:bg-white/[0.04]'
+                      active ? 'bg-brass/12' : 'hover:bg-white/[0.04]'
                     }`}
                   >
                     <div className="min-w-0">
@@ -558,7 +566,7 @@ export function ChartTerminalView({
         {/* Left Vertical Drawing Tools Rail (TradingView style) */}
         <aside
           aria-label="Chart Drawing Tools"
-          className="w-full lg:w-12 rounded-xl bg-[#0B0F17] border border-white/[0.08] p-1.5 flex lg:flex-col items-center gap-1 overflow-x-auto lg:overflow-visible shrink-0"
+          className="w-full lg:w-12 rounded-xl bg-chrome border border-white/[0.08] p-1.5 flex lg:flex-col items-center gap-1 overflow-x-auto lg:overflow-visible shrink-0"
         >
           {DRAWING_TOOLS.map((tool) => {
             const Icon = tool.icon;
@@ -575,7 +583,7 @@ export function ChartTerminalView({
                 }}
                 className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 transition-colors cursor-pointer ${
                   active
-                    ? 'bg-[#D4AF37] text-[#07090D]'
+                    ? 'bg-brass text-ink'
                     : 'text-slate-400 hover:text-white hover:bg-white/[0.06]'
                 }`}
               >
@@ -651,10 +659,10 @@ export function ChartTerminalView({
 
         {/* Center Expansive Vertical TradingView Chart Surface */}
         <section className="flex-1 min-w-0 flex flex-col gap-3">
-          <div className="rounded-xl bg-[#070A0F] border border-white/[0.08] overflow-hidden relative flex flex-col h-[520px] lg:h-[calc(100vh-146px)] lg:min-h-[680px]">
+          <div className="rounded-xl bg-terminal border border-white/[0.08] overflow-hidden relative flex flex-col h-[520px] lg:h-[calc(100vh-146px)] lg:min-h-[680px]">
             {/* Active Tool Guidance Banner */}
             {activeTool !== 'cursor' && (
-              <div className="shrink-0 px-4 py-1.5 bg-[#D4AF37]/12 border-b border-[#D4AF37]/25 text-[11px] font-mono text-[#F3E3AD] flex items-center justify-between gap-2">
+              <div className="shrink-0 px-4 py-1.5 bg-brass/12 border-b border-brass/25 text-[11px] font-mono text-brass-soft flex items-center justify-between gap-2">
                 <span>
                   {activeTool === 'horizontal' && 'H-Line: Click anywhere on the chart to place level.'}
                   {activeTool === 'vertical' && 'V-Line: Click anywhere on the chart to mark time line.'}
@@ -688,7 +696,7 @@ export function ChartTerminalView({
 
             {/* Floating TradingView OHLC Readout Legend */}
             {displayCandle && (
-              <div className="shrink-0 pointer-events-none px-4 pt-2.5 pb-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] font-mono bg-[#070A0F]/90 border-b border-white/[0.04]">
+              <div className="shrink-0 pointer-events-none px-4 pt-2.5 pb-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] font-mono bg-terminal/90 border-b border-white/[0.04]">
                 <span className="font-semibold text-white">
                   {selectedSymbol} · {chartSettings.timeframe}
                 </span>
@@ -728,7 +736,7 @@ export function ChartTerminalView({
             <div className="flex-1 min-h-0 p-1">
               {candlesLoading ? (
                 <div className="h-full flex flex-col items-center justify-center gap-3 text-slate-400">
-                  <div className="w-8 h-8 rounded-full border-2 border-[#D4AF37]/30 border-t-[#D4AF37] animate-spin" />
+                  <div className="w-8 h-8 rounded-full border-2 border-brass/30 border-t-brass animate-spin" />
                   <span className="text-xs font-mono">
                     Fetching {selectedSymbol} {chartSettings.timeframe} OHLCV...
                   </span>
@@ -742,10 +750,12 @@ export function ChartTerminalView({
                 </div>
               ) : (
                 <LightweightChartCanvas
+                  key={`${selectedSymbol}:${chartSettings.timeframe}`}
                   candles={candles}
                   precision={precision}
                   height={680}
                   fillHeight
+                  preserveVisibleRange
                   settings={chartSettings}
                   zones={aoiAnalysis?.zones ?? []}
                   liquidityLevels={aoiAnalysis?.liquidityLevels ?? []}
@@ -767,7 +777,7 @@ export function ChartTerminalView({
 
           {/* Bottom Strip: Saved Drawings & Market Sessions */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <div className="p-3.5 rounded-xl bg-[#0D1118] border border-white/[0.08]">
+            <div className="p-3.5 rounded-xl bg-panel border border-white/[0.08]">
               <h3 className="text-xs font-semibold text-slate-300 mb-2">
                 Saved Drawings ({symbolDrawings.length})
               </h3>
@@ -802,7 +812,7 @@ export function ChartTerminalView({
               )}
             </div>
 
-            <div className="p-3.5 rounded-xl bg-[#0D1118] border border-white/[0.08]">
+            <div className="p-3.5 rounded-xl bg-panel border border-white/[0.08]">
               <h3 className="text-xs font-semibold text-slate-300 mb-2">
                 Global FX Sessions (UTC)
               </h3>
@@ -826,11 +836,11 @@ export function ChartTerminalView({
             {/* Setup Win Probability Card */}
             <div
               data-testid="setup-win-chance-card"
-              className="rounded-xl bg-[#0D1118] border border-[#D4AF37]/30 p-4 space-y-3"
+              className="rounded-xl bg-panel border border-brass/30 p-4 space-y-3"
             >
               <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-white/[0.08]">
                 <div>
-                  <div className="text-[11px] font-mono uppercase tracking-wider text-[#D4AF37]">
+                  <div className="text-[11px] font-mono uppercase tracking-wider text-brass">
                     Setup Win Chance
                   </div>
                   <div className="text-xs text-slate-400 mt-0.5">{winEvaluation.verdict}</div>
@@ -841,7 +851,7 @@ export function ChartTerminalView({
                       winEvaluation.winChancePercent >= 60
                         ? 'text-emerald-400'
                         : winEvaluation.winChancePercent >= 45
-                          ? 'text-[#D4AF37]'
+                          ? 'text-brass'
                           : 'text-red-400'
                     }`}
                   >
@@ -852,7 +862,7 @@ export function ChartTerminalView({
                       winEvaluation.recommendation === 'Take Setup'
                         ? 'text-emerald-400'
                         : winEvaluation.recommendation === 'Wait for Trigger'
-                          ? 'text-[#D4AF37]'
+                          ? 'text-brass'
                           : 'text-red-400'
                     }`}
                   >
@@ -903,7 +913,7 @@ export function ChartTerminalView({
                     step="any"
                     value={evalEntry}
                     onChange={(e) => setEvalEntry(Number(e.target.value) || 0)}
-                    className="w-full px-2 py-1 rounded bg-[#070A0F] border border-white/10 font-mono text-xs text-white"
+                    className="w-full px-2 py-1 rounded bg-terminal border border-white/10 font-mono text-xs text-white"
                   />
                 </label>
                 <label className="space-y-1">
@@ -913,7 +923,7 @@ export function ChartTerminalView({
                     step="any"
                     value={evalSl}
                     onChange={(e) => setEvalSl(Number(e.target.value) || 0)}
-                    className="w-full px-2 py-1 rounded bg-[#070A0F] border border-white/10 font-mono text-xs text-red-300"
+                    className="w-full px-2 py-1 rounded bg-terminal border border-white/10 font-mono text-xs text-red-300"
                   />
                 </label>
                 <label className="space-y-1">
@@ -923,12 +933,12 @@ export function ChartTerminalView({
                     step="any"
                     value={evalTp}
                     onChange={(e) => setEvalTp(Number(e.target.value) || 0)}
-                    className="w-full px-2 py-1 rounded bg-[#070A0F] border border-white/10 font-mono text-xs text-emerald-300"
+                    className="w-full px-2 py-1 rounded bg-terminal border border-white/10 font-mono text-xs text-emerald-300"
                   />
                 </label>
                 <div className="space-y-1">
                   <span className="text-[10px] text-slate-400">Planned R:R</span>
-                  <div className="px-2 py-1 rounded bg-[#070A0F] border border-white/[0.06] font-mono text-xs text-[#F3E3AD] tabular-nums">
+                  <div className="px-2 py-1 rounded bg-terminal border border-white/[0.06] font-mono text-xs text-brass-soft tabular-nums">
                     {winEvaluation.plannedRR.toFixed(2)}R
                   </div>
                 </div>
@@ -938,7 +948,7 @@ export function ChartTerminalView({
                 {winEvaluation.factors.map((f, idx) => (
                   <div
                     key={`${f.label}-${idx}`}
-                    className="p-2 rounded bg-[#080B10] border border-white/[0.06]"
+                    className="p-2 rounded bg-chrome border border-white/[0.06]"
                   >
                     <div className="flex items-center justify-between gap-2 text-[11px]">
                       <span className="font-medium text-white">{f.label}</span>
@@ -948,7 +958,7 @@ export function ChartTerminalView({
                             ? 'text-emerald-400'
                             : f.impact === 'Negative'
                               ? 'text-red-400'
-                              : 'text-[#D4AF37]'
+                              : 'text-brass'
                         }`}
                       >
                         {f.impact}
@@ -970,16 +980,16 @@ export function ChartTerminalView({
                       takeProfit: evalTp,
                     })
                   }
-                  className="w-full py-2 rounded-lg bg-[#141A26] hover:bg-[#1B2333] border border-[#D4AF37]/30 text-[#F3E3AD] text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                  className="w-full py-2 rounded-lg bg-raised hover:bg-raised-hover border border-brass/30 text-brass-soft text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
                 >
-                  <Bot className="w-3.5 h-3.5 text-[#D4AF37]" />
+                  <Bot className="w-3.5 h-3.5 text-brass" />
                   <span>Evaluate Setup with AI Assistant</span>
                 </button>
               )}
             </div>
 
             {/* AOI Mandatory Conditions */}
-            <div className="rounded-xl bg-[#0D1118] border border-white/[0.08] p-4 space-y-3">
+            <div className="rounded-xl bg-panel border border-white/[0.08] p-4 space-y-3">
               <div className="pb-2 border-b border-white/[0.08]">
                 <div className="text-xs text-slate-400">AOI Swing Qualification</div>
                 <div className="mt-1 flex items-baseline justify-between">
@@ -988,7 +998,7 @@ export function ChartTerminalView({
                       aoiAnalysis?.classification === 'Confirmed'
                         ? 'text-emerald-400'
                         : aoiAnalysis?.classification === 'Developing'
-                          ? 'text-[#D4AF37]'
+                          ? 'text-brass'
                           : 'text-red-400'
                     }`}
                   >
@@ -1006,7 +1016,7 @@ export function ChartTerminalView({
                     {aoiAnalysis.conditions.map((c) => (
                       <div
                         key={c.key}
-                        className="p-2 rounded-lg bg-[#080B10] border border-white/[0.06]"
+                        className="p-2 rounded-lg bg-chrome border border-white/[0.06]"
                       >
                         <div className="flex items-center justify-between gap-2">
                           <span className="text-[11px] font-medium text-white">
@@ -1019,7 +1029,7 @@ export function ChartTerminalView({
                                 : c.state === 'Failed'
                                   ? 'text-red-400'
                                   : c.state === 'Waiting'
-                                    ? 'text-[#D4AF37]'
+                                    ? 'text-brass'
                                     : 'text-slate-500'
                             }`}
                           >
@@ -1041,7 +1051,7 @@ export function ChartTerminalView({
                           aoiAnalysis.tradePlan!.takeProfit1,
                         )
                       }
-                      className="w-full py-2 rounded-lg bg-[#D4AF37] hover:bg-[#E1BE4C] text-[#07090D] text-xs font-semibold cursor-pointer transition-colors"
+                      className="w-full py-2 rounded-lg bg-brass hover:bg-brass-hover text-ink text-xs font-semibold cursor-pointer transition-colors"
                     >
                       Size Position in Risk Calculator
                     </button>

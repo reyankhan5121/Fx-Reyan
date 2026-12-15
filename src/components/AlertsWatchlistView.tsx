@@ -122,7 +122,7 @@ export function AlertsWatchlistView({
   return (
     <div className="space-y-6">
       {/* Custom Watchlist Section */}
-      <section className="rounded-xl bg-[#0D1118] border border-white/[0.08] overflow-hidden">
+      <section className="rounded-xl bg-panel border border-white/[0.08] overflow-hidden">
         <div className="p-5 border-b border-white/[0.08] flex flex-wrap items-center justify-between gap-4">
           <div>
             <h2 className="font-display text-lg font-bold text-white">Custom Market Watchlist</h2>
@@ -136,8 +136,8 @@ export function AlertsWatchlistView({
               onClick={() => setOnlyFavorites((v) => !v)}
               className={`px-3 py-1.5 rounded-lg border cursor-pointer ${
                 onlyFavorites
-                  ? 'bg-[#D4AF37]/15 border-[#D4AF37]/40 text-[#F3E3AD]'
-                  : 'bg-[#070A0F] border-white/10 text-slate-300'
+                  ? 'bg-brass/15 border-brass/40 text-brass-soft'
+                  : 'bg-terminal border-white/10 text-slate-300'
               }`}
             >
               Favorites Only
@@ -146,7 +146,7 @@ export function AlertsWatchlistView({
               aria-label="Sort watchlist"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as 'symbol' | 'favorite' | 'score')}
-              className="px-3 py-1.5 rounded-lg bg-[#070A0F] border border-white/10 text-white"
+              className="px-3 py-1.5 rounded-lg bg-terminal border border-white/10 text-white"
             >
               <option value="favorite">Sort: Favorites</option>
               <option value="score">Sort: AOI Score</option>
@@ -155,12 +155,12 @@ export function AlertsWatchlistView({
           </div>
         </div>
 
-        <form onSubmit={handleAddWatch} className="px-5 py-3 bg-[#080B10] border-b border-white/[0.06] grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
+        <form onSubmit={handleAddWatch} className="px-5 py-3 bg-chrome border-b border-white/[0.06] grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
           <select
             aria-label="Select symbol for watchlist"
             value={newWatchSym}
             onChange={(e) => setNewWatchSym(e.target.value)}
-            className="px-3 py-2 rounded-lg bg-[#0D1118] border border-white/10 text-white font-mono"
+            className="px-3 py-2 rounded-lg bg-panel border border-white/10 text-white font-mono"
           >
             {INSTRUMENTS.map((i) => <option key={i.symbol} value={i.symbol}>{i.symbol}</option>)}
           </select>
@@ -169,18 +169,18 @@ export function AlertsWatchlistView({
             value={newKeyLevels}
             onChange={(e) => setNewKeyLevels(e.target.value)}
             placeholder="Important levels (e.g. 1.0720 AOI)"
-            className="px-3 py-2 rounded-lg bg-[#0D1118] border border-white/10 text-white"
+            className="px-3 py-2 rounded-lg bg-panel border border-white/10 text-white"
           />
           <input
             type="text"
             value={newNotes}
             onChange={(e) => setNewNotes(e.target.value)}
             placeholder="Personal observation"
-            className="px-3 py-2 rounded-lg bg-[#0D1118] border border-white/10 text-white"
+            className="px-3 py-2 rounded-lg bg-panel border border-white/10 text-white"
           />
           <button
             type="submit"
-            className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-[#D4AF37] text-[#07090D] font-semibold cursor-pointer"
+            className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-brass text-ink font-semibold cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Add / Update</span>
@@ -190,7 +190,7 @@ export function AlertsWatchlistView({
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="border-b border-white/[0.06] bg-[#080B10] font-mono text-slate-400">
+              <tr className="border-b border-white/[0.06] bg-chrome font-mono text-slate-400">
                 <th className="py-2.5 px-4">Fav</th>
                 <th className="py-2.5 px-3">Market</th>
                 <th className="py-2.5 px-3 text-right">Price</th>
@@ -218,7 +218,7 @@ export function AlertsWatchlistView({
                       >
                         <Star
                           className={`w-4 h-4 ${
-                            w.favorite ? 'fill-[#D4AF37] text-[#D4AF37]' : 'text-slate-600'
+                            w.favorite ? 'fill-brass text-brass' : 'text-slate-600'
                           }`}
                         />
                       </button>
@@ -227,7 +227,7 @@ export function AlertsWatchlistView({
                       <button
                         type="button"
                         onClick={() => onSelectSymbolForChart(w.symbol)}
-                        className="font-mono font-semibold text-white hover:text-[#D4AF37] cursor-pointer"
+                        className="font-mono font-semibold text-white hover:text-brass cursor-pointer"
                       >
                         {w.symbol}
                       </button>
@@ -257,7 +257,7 @@ export function AlertsWatchlistView({
                           aoi?.classification === 'Confirmed'
                             ? 'text-emerald-400'
                             : aoi?.classification === 'Developing'
-                              ? 'text-[#D4AF37]'
+                              ? 'text-brass'
                               : 'text-slate-400'
                         }
                       >
@@ -290,16 +290,16 @@ export function AlertsWatchlistView({
 
       {/* Alert Configuration & Notification Log */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <section className="lg:col-span-6 p-5 rounded-xl bg-[#0D1118] border border-white/[0.08] space-y-4">
+        <section className="lg:col-span-6 p-5 rounded-xl bg-panel border border-white/[0.08] space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/[0.08]">
             <div className="flex items-center gap-2">
-              <Bell className="w-4 h-4 text-[#D4AF37]" />
+              <Bell className="w-4 h-4 text-brass" />
               <h2 className="font-display text-base font-semibold text-white">Alert Rules</h2>
             </div>
             <button
               type="button"
               onClick={requestBrowserNotifications}
-              className="text-xs font-mono text-[#D4AF37] hover:text-[#F3E3AD] cursor-pointer"
+              className="text-xs font-mono text-brass hover:text-brass-soft cursor-pointer"
             >
               Browser Alerts: {notifStatus}
             </button>
@@ -310,7 +310,7 @@ export function AlertsWatchlistView({
               aria-label="Alert symbol"
               value={alertSym}
               onChange={(e) => setAlertSym(e.target.value)}
-              className="px-3 py-2 rounded-lg bg-[#070A0F] border border-white/10 text-white font-mono"
+              className="px-3 py-2 rounded-lg bg-terminal border border-white/10 text-white font-mono"
             >
               {INSTRUMENTS.map((i) => <option key={i.symbol} value={i.symbol}>{i.symbol}</option>)}
             </select>
@@ -318,7 +318,7 @@ export function AlertsWatchlistView({
               aria-label="Alert trigger type"
               value={alertType}
               onChange={(e) => setAlertType(e.target.value as AlertType)}
-              className="px-3 py-2 rounded-lg bg-[#070A0F] border border-white/10 text-white"
+              className="px-3 py-2 rounded-lg bg-terminal border border-white/10 text-white"
             >
               <option value="COMPLETE_SETUP">Complete AOI Setup (7/7)</option>
               <option value="AOI_ZONE">Daily AOI Zone Entry</option>
@@ -334,7 +334,7 @@ export function AlertsWatchlistView({
                   aria-label="Price direction"
                   value={direction}
                   onChange={(e) => setDirection(e.target.value as 'Above' | 'Below')}
-                  className="px-3 py-2 rounded-lg bg-[#070A0F] border border-white/10 text-white"
+                  className="px-3 py-2 rounded-lg bg-terminal border border-white/10 text-white"
                 >
                   <option value="Above">Crosses Above</option>
                   <option value="Below">Crosses Below</option>
@@ -346,7 +346,7 @@ export function AlertsWatchlistView({
                   value={targetPrice}
                   onChange={(e) => setTargetPrice(e.target.value)}
                   placeholder="Target price"
-                  className="px-3 py-2 rounded-lg bg-[#070A0F] border border-white/10 text-white font-mono"
+                  className="px-3 py-2 rounded-lg bg-terminal border border-white/10 text-white font-mono"
                 />
               </>
             )}
@@ -363,7 +363,7 @@ export function AlertsWatchlistView({
 
             <button
               type="submit"
-              className="py-2 rounded-lg bg-[#D4AF37] text-[#07090D] font-semibold cursor-pointer"
+              className="py-2 rounded-lg bg-brass text-ink font-semibold cursor-pointer"
             >
               Create Alert Rule
             </button>
@@ -404,7 +404,7 @@ export function AlertsWatchlistView({
           </div>
         </section>
 
-        <section className="lg:col-span-6 p-5 rounded-xl bg-[#0D1118] border border-white/[0.08] space-y-4">
+        <section className="lg:col-span-6 p-5 rounded-xl bg-panel border border-white/[0.08] space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-white/[0.08]">
             <div className="flex items-center gap-2">
               <BellRing className="w-4 h-4 text-emerald-400" />
@@ -416,7 +416,7 @@ export function AlertsWatchlistView({
               <button
                 type="button"
                 onClick={onMarkAllRead}
-                className="text-xs text-[#D4AF37] hover:text-[#F3E3AD] cursor-pointer"
+                className="text-xs text-brass hover:text-brass-soft cursor-pointer"
               >
                 Mark all read
               </button>
@@ -436,7 +436,7 @@ export function AlertsWatchlistView({
                   key={ev.id}
                   className={`p-3 rounded-lg border text-xs ${
                     ev.read
-                      ? 'bg-[#080B10] border-white/[0.05]'
+                      ? 'bg-chrome border-white/[0.05]'
                       : 'bg-emerald-500/10 border-emerald-500/30'
                   }`}
                 >

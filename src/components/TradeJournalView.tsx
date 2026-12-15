@@ -287,7 +287,7 @@ export function TradeJournalView({
   return (
     <div className="space-y-5">
       {/* Filter & Actions Bar */}
-      <section className="p-4 rounded-xl bg-[#0D1118] border border-white/[0.08] flex flex-wrap items-end justify-between gap-3">
+      <section className="p-4 rounded-xl bg-panel border border-white/[0.08] flex flex-wrap items-end justify-between gap-3">
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 flex-1">
           <div>
             <label htmlFor="f-market" className="block text-[11px] text-slate-400 mb-1">Market</label>
@@ -295,7 +295,7 @@ export function TradeJournalView({
               id="f-market"
               value={filterMarket}
               onChange={(e) => setFilterMarket(e.target.value)}
-              className="w-full px-2.5 py-1.5 rounded-lg bg-[#070A0F] border border-white/10 text-xs text-white"
+              className="w-full px-2.5 py-1.5 rounded-lg bg-terminal border border-white/10 text-xs text-white"
             >
               {uniqueMarkets.map((m) => <option key={m} value={m}>{m}</option>)}
             </select>
@@ -306,7 +306,7 @@ export function TradeJournalView({
               id="f-strategy"
               value={filterStrategy}
               onChange={(e) => setFilterStrategy(e.target.value)}
-              className="w-full px-2.5 py-1.5 rounded-lg bg-[#070A0F] border border-white/10 text-xs text-white"
+              className="w-full px-2.5 py-1.5 rounded-lg bg-terminal border border-white/10 text-xs text-white"
             >
               {uniqueStrategies.map((s) => <option key={s} value={s}>{s}</option>)}
             </select>
@@ -317,7 +317,7 @@ export function TradeJournalView({
               id="f-result"
               value={filterResult}
               onChange={(e) => setFilterResult(e.target.value as 'All' | TradeResult)}
-              className="w-full px-2.5 py-1.5 rounded-lg bg-[#070A0F] border border-white/10 text-xs text-white"
+              className="w-full px-2.5 py-1.5 rounded-lg bg-terminal border border-white/10 text-xs text-white"
             >
               {(['All', 'Win', 'Loss', 'Breakeven', 'Open'] as const).map((r) => (
                 <option key={r} value={r}>{r}</option>
@@ -330,7 +330,7 @@ export function TradeJournalView({
               id="f-tf"
               value={filterTimeframe}
               onChange={(e) => setFilterTimeframe(e.target.value as 'All' | Timeframe)}
-              className="w-full px-2.5 py-1.5 rounded-lg bg-[#070A0F] border border-white/10 text-xs text-white"
+              className="w-full px-2.5 py-1.5 rounded-lg bg-terminal border border-white/10 text-xs text-white"
             >
               {(['All', '30M', '1H', '4H', '1D', '1W'] as const).map((tf) => (
                 <option key={tf} value={tf}>{tf}</option>
@@ -343,7 +343,7 @@ export function TradeJournalView({
               id="f-quality"
               value={filterQuality}
               onChange={(e) => setFilterQuality(e.target.value as 'All' | SetupQuality)}
-              className="w-full px-2.5 py-1.5 rounded-lg bg-[#070A0F] border border-white/10 text-xs text-white"
+              className="w-full px-2.5 py-1.5 rounded-lg bg-terminal border border-white/10 text-xs text-white"
             >
               {(['All', 'A+', 'A', 'B', 'C'] as const).map((q) => (
                 <option key={q} value={q}>{q}</option>
@@ -357,7 +357,7 @@ export function TradeJournalView({
               type="date"
               value={filterFromDate}
               onChange={(e) => setFilterFromDate(e.target.value)}
-              className="w-full px-2.5 py-1.5 rounded-lg bg-[#070A0F] border border-white/10 text-xs text-white"
+              className="w-full px-2.5 py-1.5 rounded-lg bg-terminal border border-white/10 text-xs text-white"
             />
           </div>
         </div>
@@ -374,7 +374,7 @@ export function TradeJournalView({
           <button
             type="button"
             onClick={openCreateModal}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#D4AF37] hover:bg-[#E1BE4C] text-[#07090D] text-xs font-semibold cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-brass hover:bg-brass-hover text-ink text-xs font-semibold cursor-pointer whitespace-nowrap"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Add Trade</span>
@@ -383,7 +383,7 @@ export function TradeJournalView({
       </section>
 
       {/* Trade Journal Table */}
-      <section className="rounded-xl bg-[#0D1118] border border-white/[0.08] overflow-hidden">
+      <section className="rounded-xl bg-panel border border-white/[0.08] overflow-hidden">
         {filteredTrades.length === 0 ? (
           <div className="py-14 text-center space-y-2">
             <div className="text-sm font-medium text-white">No trade records match your filters</div>
@@ -393,7 +393,7 @@ export function TradeJournalView({
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="border-b border-white/[0.06] bg-[#080B10] font-mono text-slate-400">
+                <tr className="border-b border-white/[0.06] bg-chrome font-mono text-slate-400">
                   <th className="py-3 px-4">Date</th>
                   <th className="py-3 px-3">Market</th>
                   <th className="py-3 px-3">Side</th>
@@ -421,7 +421,7 @@ export function TradeJournalView({
                     <td className="py-3 px-3 text-right text-red-400">{t.stopLoss}</td>
                     <td className="py-3 px-3 text-right text-emerald-400">{t.takeProfit}</td>
                     <td className="py-3 px-3 text-right text-slate-300">{t.riskPercent}%</td>
-                    <td className="py-3 px-3 text-[#F3E3AD]">{t.setupQuality}</td>
+                    <td className="py-3 px-3 text-brass-soft">{t.setupQuality}</td>
                     <td
                       className={`py-3 px-3 font-semibold ${
                         t.result === 'Win'
@@ -429,7 +429,7 @@ export function TradeJournalView({
                           : t.result === 'Loss'
                             ? 'text-red-400'
                             : t.result === 'Open'
-                              ? 'text-[#D4AF37]'
+                              ? 'text-brass'
                               : 'text-slate-400'
                       }`}
                     >
@@ -460,7 +460,7 @@ export function TradeJournalView({
                           type="button"
                           onClick={() => openEditModal(t)}
                           aria-label={`Edit trade ${t.market} ${t.entryDate.slice(0, 10)}`}
-                          className="p-1.5 rounded hover:bg-white/[0.08] text-[#D4AF37] cursor-pointer"
+                          className="p-1.5 rounded hover:bg-white/[0.08] text-brass cursor-pointer"
                         >
                           <Edit3 className="w-3.5 h-3.5" />
                         </button>
@@ -489,7 +489,7 @@ export function TradeJournalView({
             role="dialog"
             aria-modal="true"
             aria-labelledby="trade-modal-title"
-            className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-xl bg-[#0D1118] border border-white/15 p-6 space-y-5"
+            className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-xl bg-panel border border-white/15 p-6 space-y-5"
           >
             <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
               <h2 id="trade-modal-title" className="font-display text-lg font-bold text-white">
@@ -519,7 +519,7 @@ export function TradeJournalView({
                     id="tj-market"
                     value={market}
                     onChange={(e) => setMarket(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg bg-[#070A0F] border border-white/10 text-white"
+                    className="w-full px-3 py-2 rounded-lg bg-terminal border border-white/10 text-white"
                   >
                     {INSTRUMENTS.map((i) => (
                       <option key={i.symbol} value={i.symbol}>{i.symbol}</option>
@@ -532,7 +532,7 @@ export function TradeJournalView({
                     id="tj-dir"
                     value={direction}
                     onChange={(e) => setDirection(e.target.value as TradeDirection)}
-                    className="w-full px-3 py-2 rounded-lg bg-[#070A0F] border border-white/10 text-white"
+                    className="w-full px-3 py-2 rounded-lg bg-terminal border border-white/10 text-white"
                   >
                     <option value="Buy">Buy (Long)</option>
                     <option value="Sell">Sell (Short)</option>
@@ -544,7 +544,7 @@ export function TradeJournalView({
                     id="tj-tf"
                     value={timeframe}
                     onChange={(e) => setTimeframe(e.target.value as Timeframe)}
-                    className="w-full px-3 py-2 rounded-lg bg-[#070A0F] border border-white/10 text-white"
+                    className="w-full px-3 py-2 rounded-lg bg-terminal border border-white/10 text-white"
                   >
                     {(['30M', '1H', '4H', '1D', '1W'] as const).map((tf) => (
                       <option key={tf} value={tf}>{tf}</option>
@@ -557,7 +557,7 @@ export function TradeJournalView({
                     id="tj-quality"
                     value={setupQuality}
                     onChange={(e) => setSetupQuality(e.target.value as SetupQuality)}
-                    className="w-full px-3 py-2 rounded-lg bg-[#070A0F] border border-white/10 text-white"
+                    className="w-full px-3 py-2 rounded-lg bg-terminal border border-white/10 text-white"
                   >
                     <option value="A+">A+</option>
                     <option value="A">A</option>
@@ -577,7 +577,7 @@ export function TradeJournalView({
                     required
                     value={entryPrice}
                     onChange={(e) => setEntryPrice(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg bg-[#070A0F] border border-white/10 text-white font-mono"
+                    className="w-full px-3 py-2 rounded-lg bg-terminal border border-white/10 text-white font-mono"
                   />
                 </div>
                 <div>
@@ -589,7 +589,7 @@ export function TradeJournalView({
                     required
                     value={stopLoss}
                     onChange={(e) => setStopLoss(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg bg-[#070A0F] border border-white/10 text-white font-mono"
+                    className="w-full px-3 py-2 rounded-lg bg-terminal border border-white/10 text-white font-mono"
                   />
                 </div>
                 <div>
@@ -601,7 +601,7 @@ export function TradeJournalView({
                     required
                     value={takeProfit}
                     onChange={(e) => setTakeProfit(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg bg-[#070A0F] border border-white/10 text-white font-mono"
+                    className="w-full px-3 py-2 rounded-lg bg-terminal border border-white/10 text-white font-mono"
                   />
                 </div>
                 <div>
@@ -613,7 +613,7 @@ export function TradeJournalView({
                     value={exitPrice}
                     onChange={(e) => setExitPrice(e.target.value)}
                     placeholder="If closed"
-                    className="w-full px-3 py-2 rounded-lg bg-[#070A0F] border border-white/10 text-white font-mono"
+                    className="w-full px-3 py-2 rounded-lg bg-terminal border border-white/10 text-white font-mono"
                   />
                 </div>
               </div>
@@ -629,7 +629,7 @@ export function TradeJournalView({
                     required
                     value={riskPercent}
                     onChange={(e) => setRiskPercent(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg bg-[#070A0F] border border-white/10 text-white font-mono"
+                    className="w-full px-3 py-2 rounded-lg bg-terminal border border-white/10 text-white font-mono"
                   />
                 </div>
                 <div>
@@ -638,7 +638,7 @@ export function TradeJournalView({
                     id="tj-result"
                     value={result}
                     onChange={(e) => setResult(e.target.value as TradeResult)}
-                    className="w-full px-3 py-2 rounded-lg bg-[#070A0F] border border-white/10 text-white"
+                    className="w-full px-3 py-2 rounded-lg bg-terminal border border-white/10 text-white"
                   >
                     <option value="Win">Win</option>
                     <option value="Loss">Loss</option>
@@ -654,7 +654,7 @@ export function TradeJournalView({
                     required
                     value={entryDate}
                     onChange={(e) => setEntryDate(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg bg-[#070A0F] border border-white/10 text-white font-mono"
+                    className="w-full px-3 py-2 rounded-lg bg-terminal border border-white/10 text-white font-mono"
                   />
                 </div>
                 <div>
@@ -664,7 +664,7 @@ export function TradeJournalView({
                     type="datetime-local"
                     value={exitDate}
                     onChange={(e) => setExitDate(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg bg-[#070A0F] border border-white/10 text-white font-mono"
+                    className="w-full px-3 py-2 rounded-lg bg-terminal border border-white/10 text-white font-mono"
                   />
                 </div>
               </div>
@@ -677,7 +677,7 @@ export function TradeJournalView({
                     type="text"
                     value={strategy}
                     onChange={(e) => setStrategy(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg bg-[#070A0F] border border-white/10 text-white"
+                    className="w-full px-3 py-2 rounded-lg bg-terminal border border-white/10 text-white"
                   />
                 </div>
                 <div>
@@ -690,7 +690,7 @@ export function TradeJournalView({
                     value={mistakesInput}
                     onChange={(e) => setMistakesInput(e.target.value)}
                     placeholder="e.g. Early entry, Moved SL"
-                    className="w-full px-3 py-2 rounded-lg bg-[#070A0F] border border-white/10 text-white"
+                    className="w-full px-3 py-2 rounded-lg bg-terminal border border-white/10 text-white"
                   />
                 </div>
               </div>
@@ -702,7 +702,7 @@ export function TradeJournalView({
                   rows={3}
                   value={psychologyNotes}
                   onChange={(e) => setPsychologyNotes(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-[#070A0F] border border-white/10 text-white"
+                  className="w-full px-3 py-2 rounded-lg bg-terminal border border-white/10 text-white"
                 />
               </div>
 
@@ -739,7 +739,7 @@ export function TradeJournalView({
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-lg bg-[#D4AF37] hover:bg-[#E1BE4C] text-[#07090D] font-semibold cursor-pointer"
+                  className="px-5 py-2 rounded-lg bg-brass hover:bg-brass-hover text-ink font-semibold cursor-pointer"
                 >
                   {editingTrade ? 'Save Changes' : 'Save Trade'}
                 </button>
@@ -752,7 +752,7 @@ export function TradeJournalView({
       {/* Inspect Trade Detail Modal */}
       {inspectTrade && (
         <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="w-full max-w-xl rounded-xl bg-[#0D1118] border border-white/15 p-6 space-y-4">
+          <div className="w-full max-w-xl rounded-xl bg-panel border border-white/15 p-6 space-y-4">
             <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
               <h3 className="font-display text-lg font-bold text-white">
                 {inspectTrade.market} · {inspectTrade.direction} ({inspectTrade.result})
@@ -776,7 +776,7 @@ export function TradeJournalView({
             </div>
             <div className="text-xs text-slate-300">
               <div className="text-slate-400 mb-1">Psychology & Notes:</div>
-              <p className="p-3 rounded-lg bg-[#080B10] border border-white/[0.06]">
+              <p className="p-3 rounded-lg bg-chrome border border-white/[0.06]">
                 {inspectTrade.psychologyNotes || 'No notes recorded.'}
               </p>
             </div>

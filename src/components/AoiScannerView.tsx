@@ -54,7 +54,7 @@ export function AoiScannerView({
   const renderConditionCell = (state: string) => {
     if (state === 'Passed') return <span className="text-emerald-400 font-mono text-xs">Passed</span>;
     if (state === 'Failed') return <span className="text-red-400 font-mono text-xs">Failed</span>;
-    if (state === 'Waiting') return <span className="text-[#D4AF37] font-mono text-xs">Waiting</span>;
+    if (state === 'Waiting') return <span className="text-brass font-mono text-xs">Waiting</span>;
     return <span className="text-slate-500 font-mono text-xs">N/A</span>;
   };
 
@@ -65,7 +65,7 @@ export function AoiScannerView({
     emptyText: string,
     accentClass: string,
   ) => (
-    <section className="rounded-xl bg-[#0D1118] border border-white/[0.08] overflow-hidden">
+    <section className="rounded-xl bg-panel border border-white/[0.08] overflow-hidden">
       <div className="px-5 py-4 border-b border-white/[0.08] flex flex-wrap items-center justify-between gap-2">
         <div>
           <h3 className={`font-display text-base font-semibold ${accentClass}`}>
@@ -81,7 +81,7 @@ export function AoiScannerView({
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-white/[0.06] text-[11px] font-mono text-slate-400 bg-[#080B10]">
+              <tr className="border-b border-white/[0.06] text-[11px] font-mono text-slate-400 bg-chrome">
                 <th className="py-2.5 px-4">Market</th>
                 <th className="py-2.5 px-3">Bias</th>
                 <th className="py-2.5 px-3">1W</th>
@@ -144,27 +144,27 @@ export function AoiScannerView({
                       <td className="py-3 px-3 text-right font-mono tabular-nums text-white">
                         {r.score}/100
                         {r.scoreCappedByGate && (
-                          <div className="text-[10px] text-[#D4AF37]">Gated</div>
+                          <div className="text-[10px] text-brass">Gated</div>
                         )}
                       </td>
                       <td className="py-3 px-4 text-right">
                         <button
                           type="button"
                           onClick={() => onInspectSymbol(r.symbol)}
-                          className="px-3 py-1 rounded-md bg-white/[0.06] hover:bg-[#D4AF37] hover:text-[#07090D] text-white text-xs font-medium transition-colors whitespace-nowrap cursor-pointer"
+                          className="px-3 py-1 rounded-md bg-white/[0.06] hover:bg-brass hover:text-ink text-white text-xs font-medium transition-colors whitespace-nowrap cursor-pointer"
                         >
                           Chart
                         </button>
                       </td>
                     </tr>
                     {isExpanded && (
-                      <tr key={`${r.symbol}-detail`} className="bg-[#080B10]">
+                      <tr key={`${r.symbol}-detail`} className="bg-chrome">
                         <td colSpan={11} className="px-5 py-4">
                           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
                             {r.conditions.map((c) => (
                               <div
                                 key={c.key}
-                                className="p-2.5 rounded-lg border border-white/[0.06] bg-[#0D1118]"
+                                className="p-2.5 rounded-lg border border-white/[0.06] bg-panel"
                               >
                                 <div className="flex items-center justify-between text-[11px]">
                                   <span className="font-semibold text-white">
@@ -192,10 +192,10 @@ export function AoiScannerView({
   return (
     <div className="space-y-6">
       {/* Scanner Control Header */}
-      <section className="p-5 rounded-xl bg-[#0D1118] border border-white/[0.08] flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <section className="p-5 rounded-xl bg-panel border border-white/[0.08] flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <Crosshair className="w-4 h-4 text-[#D4AF37]" />
+            <Crosshair className="w-4 h-4 text-brass" />
             <h2 className="font-display text-lg font-semibold text-white">
               Automated AOI Swing Scanner
             </h2>
@@ -206,7 +206,7 @@ export function AoiScannerView({
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <div className="flex items-center gap-1 p-1 rounded-lg bg-[#070A0F] border border-white/[0.08]">
+          <div className="flex items-center gap-1 p-1 rounded-lg bg-terminal border border-white/[0.08]">
             {SCAN_PRESETS.map((p) => (
               <button
                 key={p.id}
@@ -214,7 +214,7 @@ export function AoiScannerView({
                 onClick={() => setSelectedPreset(p.id)}
                 className={`px-3 py-1.5 rounded text-xs font-medium whitespace-nowrap cursor-pointer transition-colors ${
                   selectedPreset === p.id
-                    ? 'bg-[#D4AF37] text-[#07090D] font-semibold'
+                    ? 'bg-brass text-ink font-semibold'
                     : 'text-slate-400 hover:text-white'
                 }`}
               >
@@ -237,7 +237,7 @@ export function AoiScannerView({
 
       {/* Summary Counts */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-4 rounded-xl bg-[#0D1118] border border-white/[0.08]">
+        <div className="p-4 rounded-xl bg-panel border border-white/[0.08]">
           <div className="flex items-center gap-2 text-xs text-emerald-400">
             <CheckCircle2 className="w-3.5 h-3.5" />
             <span>Confirmed (7/7 Passed)</span>
@@ -246,8 +246,8 @@ export function AoiScannerView({
             {confirmed.length}
           </div>
         </div>
-        <div className="p-4 rounded-xl bg-[#0D1118] border border-white/[0.08]">
-          <div className="flex items-center gap-2 text-xs text-[#D4AF37]">
+        <div className="p-4 rounded-xl bg-panel border border-white/[0.08]">
+          <div className="flex items-center gap-2 text-xs text-brass">
             <Clock className="w-3.5 h-3.5" />
             <span>Developing (Waiting LTF)</span>
           </div>
@@ -255,7 +255,7 @@ export function AoiScannerView({
             {developing.length}
           </div>
         </div>
-        <div className="p-4 rounded-xl bg-[#0D1118] border border-white/[0.08]">
+        <div className="p-4 rounded-xl bg-panel border border-white/[0.08]">
           <div className="flex items-center gap-2 text-xs text-slate-400">
             <Crosshair className="w-3.5 h-3.5" />
             <span>Incomplete / No Bias</span>
@@ -264,7 +264,7 @@ export function AoiScannerView({
             {incomplete.length}
           </div>
         </div>
-        <div className="p-4 rounded-xl bg-[#0D1118] border border-white/[0.08]">
+        <div className="p-4 rounded-xl bg-panel border border-white/[0.08]">
           <div className="flex items-center gap-2 text-xs text-red-400">
             <AlertTriangle className="w-3.5 h-3.5" />
             <span>Data Unavailable</span>
@@ -294,7 +294,7 @@ export function AoiScannerView({
         'Higher-timeframe bias/AOI active; waiting on 4H trigger or 30M BOS confirmation.',
         developing,
         'No developing setups in the current scan.',
-        'text-[#D4AF37]',
+        'text-brass',
       )}
 
       {renderSection(
